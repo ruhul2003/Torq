@@ -49,18 +49,19 @@ export default function LuxuryServices() {
             return (
               <motion.div
                 key={idx}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.08 }}
-                className="p-6 rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.02] flex flex-col justify-between"
+                initial={{ opacity: 0, y: 20, scale: 0.98 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                whileHover={{ y: -6, transition: { duration: 0.22 } }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="group p-6 rounded-2xl border border-neutral-200/80 dark:border-white/10 hover:border-sky-500/40 bg-white/70 dark:bg-white/[0.02] flex flex-col justify-between transition-colors shadow-sm hover:shadow-xl"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono font-bold text-neutral-400">
-                      // {item.number}
+                      {"//"} {item.number}
                     </span>
-                    <div className="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
