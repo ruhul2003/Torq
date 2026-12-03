@@ -24,13 +24,17 @@ export default function TelemetryStrip() {
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-20px" }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                whileHover={{ y: -2, transition: { duration: 0.2 } }}
-                className="flex items-center gap-3 py-1 cursor-default"
+                transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                className="group flex items-center gap-3 py-1 cursor-default"
               >
-                <div className="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                <motion.div
+                  whileHover={{ rotate: 8, scale: 1.08 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                  className="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0"
+                >
                   <Icon className="w-4 h-4" />
-                </div>
+                </motion.div>
                 <div>
                   <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-900 dark:text-white font-bold block">
                     {perk.title}
