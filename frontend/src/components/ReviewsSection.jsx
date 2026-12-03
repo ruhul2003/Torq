@@ -44,22 +44,30 @@ export default function ReviewsSection() {
           {REVIEWS.map((review, idx) => (
             <motion.div
               key={idx}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               whileHover={{ y: -6, transition: { duration: 0.25 } }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.1 }}
-              className="p-8 rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-white dark:bg-neutral-950/60 flex flex-col justify-between shadow-sm hover:shadow-xl transition-shadow cursor-default"
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              className="p-8 rounded-2xl border border-neutral-200/80 dark:border-white/10 hover:border-sky-500/30 bg-white dark:bg-neutral-950/60 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all cursor-default"
             >
               <div>
                 <div className="flex items-center gap-1 text-amber-500 mb-6">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-current" />
+                    <motion.span
+                      key={i}
+                      initial={{ opacity: 0, scale: 0.6 }}
+                      whileInView={{ opacity: 1, scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: 0.15 + i * 0.05 }}
+                    >
+                      <Star className="w-4 h-4 fill-current" />
+                    </motion.span>
                   ))}
                 </div>
                 <Quote className="w-8 h-8 text-neutral-300 dark:text-neutral-700 mb-4" />
                 <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 leading-relaxed italic">
-                  "{review.quote}"
+                  &ldquo;{review.quote}&rdquo;
                 </p>
               </div>
 
