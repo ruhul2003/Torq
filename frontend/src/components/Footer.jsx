@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, CheckCircle2, Shield, Activity, Github, Twitter, Linkedin } from "lucide-react";
+import { VIEWPORT_ONCE, LUXURY_EASE } from "@/lib/motion";
 
 export default function Footer({ onOpenReserve }) {
   const [email, setEmail] = useState("");
@@ -20,7 +22,13 @@ export default function Footer({ onOpenReserve }) {
 
   return (
     <footer className="relative border-t border-neutral-200/80 dark:border-white/10 bg-white dark:bg-[#050608] text-neutral-800 dark:text-neutral-200">
-      <div className="w-[95%] max-w-[1920px] mx-auto px-4 sm:px-6 pt-16 pb-12">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={VIEWPORT_ONCE}
+        transition={{ duration: 0.6, ease: LUXURY_EASE }}
+        className="w-[95%] max-w-[1920px] mx-auto px-4 sm:px-6 pt-16 pb-12"
+      >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-neutral-200/80 dark:border-white/10">
           {/* Brand & Mission Statement */}
           <div className="lg:col-span-4 space-y-4">
@@ -151,12 +159,19 @@ export default function Footer({ onOpenReserve }) {
                 </button>
               </div>
 
-              {subscribed && (
-                <div className="flex items-center gap-1.5 text-xs text-emerald-500 font-mono">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>Subscribed to Torq Dispatch.</span>
-                </div>
-              )}
+              <AnimatePresence>
+                {subscribed && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    className="flex items-center gap-1.5 text-xs text-emerald-500 font-mono"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Subscribed to Torq Dispatch.</span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </form>
           </div>
         </div>
@@ -185,7 +200,7 @@ export default function Footer({ onOpenReserve }) {
             </a>
           </div>
         </div>
-      </div>
+      </motion.div>
     </footer>
   );
 }
