@@ -82,27 +82,32 @@ export default function ConciergeChatModal({ isOpen, onClose }) {
 
           {/* Messages Body */}
           <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
-            {messages.map((m, i) => (
-              <div
-                key={i}
-                className={`flex gap-2.5 ${m.sender === "user" ? "justify-end" : "justify-start"}`}
-              >
-                {m.sender === "bot" && (
-                  <div className="w-7 h-7 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30 flex items-center justify-center shrink-0 text-xs">
-                    <Bot className="w-3.5 h-3.5" />
-                  </div>
-                )}
-                <div
-                  className={`max-w-[80%] p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${
-                    m.sender === "user"
-                      ? "bg-sky-500 text-black font-medium rounded-tr-sm"
-                      : "bg-white/[0.05] border border-white/10 text-neutral-200 rounded-tl-sm"
-                  }`}
+            <AnimatePresence initial={false}>
+              {messages.map((m, i) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                  className={`flex gap-2.5 ${m.sender === "user" ? "justify-end" : "justify-start"}`}
                 >
-                  {m.text}
-                </div>
-              </div>
-            ))}
+                  {m.sender === "bot" && (
+                    <div className="w-7 h-7 rounded-full bg-sky-500/20 text-sky-400 border border-sky-500/30 flex items-center justify-center shrink-0 text-xs">
+                      <Bot className="w-3.5 h-3.5" />
+                    </div>
+                  )}
+                  <div
+                    className={`max-w-[80%] p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed ${
+                      m.sender === "user"
+                        ? "bg-sky-500 text-black font-medium rounded-tr-sm"
+                        : "bg-white/[0.05] border border-white/10 text-neutral-200 rounded-tl-sm"
+                    }`}
+                  >
+                    {m.text}
+                  </div>
+                </motion.div>
+              ))}
+            </AnimatePresence>
 
             {isTyping && (
               <div className="flex gap-2 items-center text-xs text-neutral-400 pl-9">
@@ -153,3 +158,4 @@ export default function ConciergeChatModal({ isOpen, onClose }) {
     </AnimatePresence>
   );
 }
+
