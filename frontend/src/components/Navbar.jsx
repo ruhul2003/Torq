@@ -14,10 +14,13 @@ import {
   UserCheck,
   ShoppingBag,
   Wrench,
+  Heart,
+  Search,
 } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 import CurrencySelector from "./CurrencySelector";
 import { useCart } from "@/context/CartContext";
+import { useGarage } from "@/context/GarageContext";
 
 const NAV_LINKS = [
   { name: "Car Hire", href: "/hire" },
@@ -33,6 +36,7 @@ export default function Navbar({ onOpenReserve }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const { cartCount, setIsCartOpen } = useCart();
+  const { savedVehicles, setIsGarageOpen } = useGarage();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -77,13 +81,20 @@ export default function Navbar({ onOpenReserve }) {
                   <Link
                     key={link.name}
                     href={link.href}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium tracking-wide transition-all duration-200 ${
+                    className={`relative px-3 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors duration-200 ${
                       isActive
-                        ? "text-neutral-950 dark:text-white bg-black/5 dark:bg-white/10 font-semibold"
+                        ? "text-neutral-950 dark:text-white font-semibold"
                         : "text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white"
                     }`}
                   >
-                    {link.name}
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbarActiveLinkPill"
+                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-full bg-black/5 dark:bg-white/10"
+                      />
+                    )}
+                    <span className="relative z-10">{link.name}</span>
                   </Link>
                 );
               })}
@@ -91,6 +102,39 @@ export default function Navbar({ onOpenReserve }) {
 
             {/* Actions */}
             <div className="hidden sm:flex items-center gap-2.5">
+              {/* Command Palette Trigger */}
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
+                onClick={() => window.dispatchEvent(new Event("torq:open-command-palette"))}
+                className="p-2 rounded-full border border-neutral-200/80 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/10 text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
+                title="Quick Search (Ctrl+K)"
+              >
+                <Search className="w-4 h-4" />
+              </motion.button>
+
+              {/* Saved Garage Trigger */}
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
+                onClick={() => setIsGarageOpen(true)}
+                className="relative p-2 rounded-full border border-neutral-200/80 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/10 text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
+                title="Saved Private Garage"
+              >
+                <Heart className="w-4 h-4" />
+                {savedVehicles.length > 0 && (
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-mono font-bold flex items-center justify-center"
+                  >
+                    {savedVehicles.length}
+                  </motion.span>
+                )}
+              </motion.button>
+
               {/* Shopping Cart Drawer Trigger */}
               <button
                 type="button"
