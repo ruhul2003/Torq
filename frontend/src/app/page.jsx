@@ -31,6 +31,13 @@ import VehicleCompareModal from "@/components/VehicleCompareModal";
 import TrackDriveBookingModal from "@/components/TrackDriveBookingModal";
 import ConciergeChatModal from "@/components/ConciergeChatModal";
 import FloatingQuickDock from "@/components/FloatingQuickDock";
+import PaintLiveryStudio from "@/components/PaintLiveryStudio";
+import ChargingNetworkSection from "@/components/ChargingNetworkSection";
+import HeritageTimeline from "@/components/HeritageTimeline";
+import ShowroomDirectory from "@/components/ShowroomDirectory";
+import ConciergeFaq from "@/components/ConciergeFaq";
+import AcousticCabinVisualizer from "@/components/AcousticCabinVisualizer";
+import SectionReveal from "@/components/SectionReveal";
 
 export default function HomePage() {
   const [isReserveModalOpen, setIsReserveModalOpen] = useState(false);
@@ -89,13 +96,30 @@ export default function HomePage() {
       <RangeWeatherSimulator />
 
       {/* Bespoke Interior Atelier Studio */}
-      <CabinMaterialStudio />
+      <SectionReveal>
+        <CabinMaterialStudio />
+      </SectionReveal>
+
+      {/* Paint-to-Sample Bespoke Livery Studio */}
+      <SectionReveal>
+        <PaintLiveryStudio />
+      </SectionReveal>
+
+      {/* Spatial Acoustic Cockpit Mastering */}
+      <SectionReveal>
+        <AcousticCabinVisualizer />
+      </SectionReveal>
 
       {/* Live Chassis Telemetry Diagnostics */}
       <TelemetryDiagnostics />
 
       {/* Forged Wheels & Ceramic Calipers Customizer */}
       <WheelBrakeCustomizer />
+
+      {/* 800V Ultra-Rapid Charging Network */}
+      <SectionReveal>
+        <ChargingNetworkSection />
+      </SectionReveal>
 
       {/* 0-60 Launch Control Benchmark */}
       <LaunchControlTimer />
@@ -105,6 +129,16 @@ export default function HomePage() {
 
       {/* Certified Circuit Lap Telemetry Leaderboard */}
       <LapRecordsLeaderboard />
+
+      {/* Engineering Lineage Timeline */}
+      <SectionReveal>
+        <HeritageTimeline />
+      </SectionReveal>
+
+      {/* Worldwide Flagship Salons */}
+      <SectionReveal>
+        <ShowroomDirectory />
+      </SectionReveal>
 
       {/* Global Enclosed Freight & Cargo Radar */}
       <GlobalLogisticsTracker />
@@ -117,6 +151,11 @@ export default function HomePage() {
 
       {/* Press & Collector Appraisals */}
       <ReviewsSection />
+
+      {/* Client Concierge FAQ */}
+      <SectionReveal>
+        <ConciergeFaq />
+      </SectionReveal>
 
       {/* Footer */}
       <Footer onOpenReserve={() => handleOpenReserve()} />
