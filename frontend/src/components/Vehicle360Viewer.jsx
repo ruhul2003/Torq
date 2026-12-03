@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { RotateCw, Sun, Moon, Sparkles, Layers, Info, Check } from "lucide-react";
+import { RotateCw, Play, Pause } from "lucide-react";
 
 const ANGLES = [
   { deg: 0, label: "Front 3/4 Dynamic", image: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=1600&auto=format&fit=crop" },
@@ -29,8 +29,17 @@ export default function Vehicle360Viewer() {
   const [currentAngleIndex, setCurrentAngleIndex] = useState(0);
   const [lighting, setLighting] = useState(LIGHTING_MODES[0]);
   const [activeHotspot, setActiveHotspot] = useState(null);
+  const [autoSpin, setAutoSpin] = useState(false);
   const isDragging = useRef(false);
   const startX = useRef(0);
+
+  useEffect(() => {
+    if (!autoSpin) return;
+    const id = setInterval(() => {
+      setCurrentAngleIndex((prev) => (prev === ANGLES.length - 1 ? 0 : prev + 1));
+    }, 1400);
+    return () => clearInterval(id);
+  }, [autoSpin]);
 
   const handleMouseDown = (e) => {
     isDragging.current = true;
@@ -184,18 +193,37 @@ export default function Vehicle360Viewer() {
             </div>
 
             <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setAutoSpin((s) => !s)}
+                className={`mr-2 inline-flex items-center gap-1.5 px-3 h-8 rounded-lg text-xs font-mono transition-colors cursor-pointer ${
+                  autoSpin
+                    ? "bg-emerald-500 text-black font-bold"
+                    : "bg-white/5 hover:bg-white/10 text-neutral-300"
+                }`}
+              >
+                {autoSpin ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+                <span>{autoSpin ? "Spinning" : "Auto-Spin"}</span>
+              </button>
               {ANGLES.map((angle, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setCurrentAngleIndex(idx)}
-                  className={`w-8 h-8 rounded-lg text-xs font-mono transition-all duration-200 cursor-pointer ${
+                  className={`relative w-8 h-8 rounded-lg text-xs font-mono transition-colors duration-200 cursor-pointer ${
                     currentAngleIndex === idx
-                      ? "bg-sky-500 text-black font-bold shadow-md shadow-sky-500/30"
+                      ? "text-black font-bold"
                       : "bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white"
                   }`}
                 >
-                  {angle.deg}°
+                  {currentAngleIndex === idx && (
+                    <motion.span
+                      layoutId="active360AnglePill"
+                      transition={{ type: "spring", stiffness: 450, damping: 30 }}
+                      className="absolute inset-0 rounded-lg bg-sky-500 shadow-md shadow-sky-500/30"
+                    />
+                  )}
+                  <span className="relative z-10">{angle.deg}°</span>
                 </button>
               ))}
             </div>
@@ -205,3 +233,4 @@ export default function Vehicle360Viewer() {
     </section>
   );
 }
+
