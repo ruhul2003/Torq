@@ -3,12 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, Check, Tag } from "lucide-react";
+import { ArrowUpRight, Check, Tag, Heart } from "lucide-react";
 import { INVENTORY } from "@/data/inventory";
 import InventoryGallery from "./InventoryGallery";
+import { useGarage } from "@/context/GarageContext";
+import { useToast } from "@/context/ToastContext";
 
 export default function VehicleShowcase({ onOpenReserve }) {
   const [activeModel, setActiveModel] = useState(INVENTORY[0]);
+  const { toggleSaveVehicle, isSaved } = useGarage();
+  const { showToast } = useToast();
+  const saved = isSaved(activeModel.id);
 
   return (
     <section id="inventory" className="py-20 relative border-t border-neutral-200/60 dark:border-white/5">
@@ -173,6 +178,30 @@ export default function VehicleShowcase({ onOpenReserve }) {
                       <span>Custom Build</span>
                     </Link>
                   </motion.div>
+
+                  <motion.button
+                    type="button"
+                    whileHover={{ scale: 1.08 }}
+                    whileTap={{ scale: 0.92 }}
+                    onClick={() => {
+                      toggleSaveVehicle(activeModel);
+                      showToast(
+                        saved
+                          ? `${activeModel.name} removed from Private Garage.`
+                          : `${activeModel.name} saved to Private Garage.`,
+                        "success",
+                        "Garage Vault"
+                      );
+                    }}
+                    className={`p-3 rounded-full border transition-colors cursor-pointer ${
+                      saved
+                        ? "border-rose-500/50 bg-rose-500/15 text-rose-500"
+                        : "border-neutral-300 dark:border-white/15 text-neutral-600 dark:text-neutral-300 hover:border-rose-500/40 hover:text-rose-500"
+                    }`}
+                    title={saved ? "Remove from Saved Garage" : "Save to Private Garage"}
+                  >
+                    <Heart className={`w-4 h-4 ${saved ? "fill-current" : ""}`} />
+                  </motion.button>
                 </div>
               </div>
 
