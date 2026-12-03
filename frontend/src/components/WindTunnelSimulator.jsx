@@ -57,20 +57,30 @@ export default function WindTunnelSimulator() {
 
           {/* Mode Selector */}
           <div className="flex flex-wrap gap-2">
-            {AERO_MODES.map((mode) => (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => setActiveMode(mode)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
-                  activeMode.id === mode.id
-                    ? "bg-cyan-500 text-black shadow-lg shadow-cyan-500/20"
-                    : "bg-white/5 hover:bg-white/10 text-neutral-300 border border-white/10"
-                }`}
-              >
-                {mode.name}
-              </button>
-            ))}
+            {AERO_MODES.map((mode) => {
+              const active = activeMode.id === mode.id;
+              return (
+                <button
+                  key={mode.id}
+                  type="button"
+                  onClick={() => setActiveMode(mode)}
+                  className={`relative px-4 py-2 rounded-xl text-xs font-semibold tracking-wider uppercase transition-colors duration-200 cursor-pointer ${
+                    active
+                      ? "text-black"
+                      : "bg-white/5 hover:bg-white/10 text-neutral-300 border border-white/10"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="windTunnelAeroModePill"
+                      transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-cyan-400 shadow-lg shadow-cyan-500/20"
+                    />
+                  )}
+                  <span className="relative z-10">{mode.name}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -182,3 +192,4 @@ export default function WindTunnelSimulator() {
     </section>
   );
 }
+
