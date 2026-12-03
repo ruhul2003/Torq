@@ -3,8 +3,11 @@ import { ThemeProvider } from "@/context/ThemeContext";
 import { CartProvider } from "@/context/CartContext";
 import { CurrencyProvider } from "@/context/CurrencyContext";
 import { ToastProvider } from "@/context/ToastContext";
+import { GarageProvider } from "@/context/GarageContext";
 import ScrollProgress from "@/components/ScrollProgress";
 import AmbientCursorGlow from "@/components/AmbientCursorGlow";
+import SavedGarageDrawer from "@/components/SavedGarageDrawer";
+import CommandPaletteModal from "@/components/CommandPaletteModal";
 
 export const metadata = {
   title: "TORQ — Curated Luxury & Exotic Car Showroom & OEM Parts",
@@ -57,11 +60,15 @@ export default function RootLayout({ children }) {
         <ThemeProvider>
           <CurrencyProvider>
             <CartProvider>
-              <ToastProvider>
-                <ScrollProgress />
-                <AmbientCursorGlow />
-                {children}
-              </ToastProvider>
+              <GarageProvider>
+                <ToastProvider>
+                  <ScrollProgress />
+                  <AmbientCursorGlow />
+                  <SavedGarageDrawer />
+                  <CommandPaletteModal />
+                  {children}
+                </ToastProvider>
+              </GarageProvider>
             </CartProvider>
           </CurrencyProvider>
         </ThemeProvider>
