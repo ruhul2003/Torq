@@ -12,22 +12,35 @@ const ThemeContext = createContext({
 
 const STORAGE_KEY = "torq-theme";
 
+const applyTheme = (targetTheme) => {
+  const root = document.documentElement;
+  if (targetTheme === "dark") {
+    root.classList.add("dark");
+    root.setAttribute("data-theme", "dark");
+  } else {
+    root.classList.remove("dark");
+    root.setAttribute("data-theme", "light");
+  }
+};
+
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState("dark");
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const storedTheme = localStorage.getItem(STORAGE_KEY);
-    if (storedTheme === "dark" || storedTheme === "light") {
-      setThemeState(storedTheme);
-      applyTheme(storedTheme);
-    } else {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      const initialTheme = prefersDark ? "dark" : "light";
-      setThemeState(initialTheme);
-      applyTheme(initialTheme);
-    }
-    setMounted(true);
+    const raf = requestAnimationFrame(() => {
+      const storedTheme = localStorage.getItem(STORAGE_KEY);
+      if (storedTheme === "dark" || storedTheme === "light") {
+        setThemeState(storedTheme);
+        applyTheme(storedTheme);
+      } else {
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const initialTheme = prefersDark ? "dark" : "light";
+        setThemeState(initialTheme);
+        applyTheme(initialTheme);
+      }
+      setMounted(true);
+    });
 
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = (e) => {
@@ -40,19 +53,11 @@ export function ThemeProvider({ children }) {
     };
 
     mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
+    return () => {
+      cancelAnimationFrame(raf);
+      mediaQuery.removeEventListener("change", handleChange);
+    };
   }, []);
-
-  const applyTheme = (targetTheme) => {
-    const root = document.documentElement;
-    if (targetTheme === "dark") {
-      root.classList.add("dark");
-      root.setAttribute("data-theme", "dark");
-    } else {
-      root.classList.remove("dark");
-      root.setAttribute("data-theme", "light");
-    }
-  };
 
   const setTheme = (newTheme) => {
     setThemeState(newTheme);
