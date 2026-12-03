@@ -70,7 +70,7 @@ export default function LaunchControlTimer() {
           <span>TORQ LAUNCH CONTROL PROTOCOL</span>
         </div>
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-bold text-white tracking-tight">
-          0-60 MPH Benchmark Benchmark
+          0-60 MPH Launch Benchmark
         </h2>
         <p className="mt-2 text-sm sm:text-base text-neutral-400 max-w-xl mx-auto">
           Test your launch reaction off the start tree. Release the brake when the lights turn green to record your 0-60 sprint and peak longitudinal Gs.
@@ -78,6 +78,22 @@ export default function LaunchControlTimer() {
 
         {/* Tree Lights Visualizer */}
         <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-neutral-900/60 border border-white/10 backdrop-blur-xl max-w-2xl mx-auto shadow-2xl">
+          {/* Animated Shift-Light RPM Bar */}
+          <div className="flex items-center justify-center gap-1.5 mb-6">
+            {[...Array(10)].map((_, i) => {
+              const lit = state === "ready" || (state === "countdown" && i < lightCount * 2) || state === "launched";
+              const color = i < 4 ? "bg-emerald-400" : i < 7 ? "bg-amber-400" : "bg-red-500";
+              return (
+                <motion.span
+                  key={i}
+                  animate={{ opacity: lit ? 1 : 0.18, scaleY: lit ? 1.15 : 1 }}
+                  transition={{ duration: 0.15 }}
+                  className={`h-2 w-6 rounded-full ${color}`}
+                />
+              );
+            })}
+          </div>
+
           <div className="flex items-center justify-center gap-4 sm:gap-6 mb-8">
             {[1, 2, 3, 4].map((num) => {
               const isLit = lightCount >= num;
@@ -189,3 +205,4 @@ export default function LaunchControlTimer() {
     </section>
   );
 }
+
