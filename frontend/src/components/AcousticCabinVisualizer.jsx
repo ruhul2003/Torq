@@ -14,6 +14,8 @@ export default function AcousticCabinVisualizer() {
   const [activeSystem, setActiveSystem] = useState(SYSTEMS[0]);
   const [soundMode, setSoundMode] = useState("spatial");
 
+  const gainBoost = soundMode === "concert" ? 18 : soundMode === "pure" ? -6 : 6;
+
   return (
     <section className="py-20 bg-neutral-900/40 text-white relative border-b border-white/10">
       <div className="w-[95%] max-w-6xl mx-auto px-4">
@@ -30,6 +32,32 @@ export default function AcousticCabinVisualizer() {
             <p className="mt-2 text-sm sm:text-base text-neutral-400 max-w-xl">
               High-fidelity cabin mastering with in-seat subwoofers, active headrest surround sound, and carbon composite acoustic damping.
             </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-white/5 border border-white/10 self-start md:self-auto">
+            {[
+              { id: "spatial", label: "4D Spatial" },
+              { id: "concert", label: "Concert Hall" },
+              { id: "pure", label: "Studio Pure" },
+            ].map((mode) => (
+              <button
+                key={mode.id}
+                type="button"
+                onClick={() => setSoundMode(mode.id)}
+                className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                  soundMode === mode.id ? "text-black" : "text-neutral-400 hover:text-white"
+                }`}
+              >
+                {soundMode === mode.id && (
+                  <motion.span
+                    layoutId="acousticSoundModePill"
+                    transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-indigo-400"
+                  />
+                )}
+                <span className="relative z-10">{mode.label}</span>
+              </button>
+            ))}
           </div>
         </div>
 
@@ -54,9 +82,9 @@ export default function AcousticCabinVisualizer() {
                     className="flex-1 bg-gradient-to-t from-indigo-600 via-sky-400 to-cyan-300 rounded-t-sm"
                     animate={{
                       height: [
-                        `${20 + (i % 6) * 12}%`,
-                        `${60 + (i % 4) * 10}%`,
-                        `${30 + (i % 5) * 14}%`,
+                        `${Math.max(15, 20 + (i % 6) * 10 + gainBoost)}%`,
+                        `${Math.min(98, 60 + (i % 4) * 9 + gainBoost)}%`,
+                        `${Math.max(20, 30 + (i % 5) * 11 + gainBoost)}%`,
                       ],
                     }}
                     transition={{
@@ -110,3 +138,4 @@ export default function AcousticCabinVisualizer() {
     </section>
   );
 }
+
