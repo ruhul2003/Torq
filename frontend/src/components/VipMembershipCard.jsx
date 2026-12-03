@@ -73,20 +73,30 @@ export default function VipMembershipCard() {
 
         {/* Tier Selector Buttons */}
         <div className="flex justify-center gap-2 mb-10">
-          {TIERS.map((tier) => (
-            <button
-              key={tier.id}
-              type="button"
-              onClick={() => setActiveTier(tier)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                activeTier.id === tier.id
-                  ? "bg-white text-black shadow-lg"
-                  : "bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white border border-white/10"
-              }`}
-            >
-              {tier.name}
-            </button>
-          ))}
+          {TIERS.map((tier) => {
+            const active = activeTier.id === tier.id;
+            return (
+              <button
+                key={tier.id}
+                type="button"
+                onClick={() => setActiveTier(tier)}
+                className={`relative px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+                  active
+                    ? "text-black"
+                    : "bg-white/5 hover:bg-white/10 text-neutral-400 hover:text-white border border-white/10"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="vipTierPill"
+                    transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                    className="absolute inset-0 rounded-xl bg-white shadow-lg"
+                  />
+                )}
+                <span className="relative z-10">{tier.name}</span>
+              </button>
+            );
+          })}
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -100,11 +110,17 @@ export default function VipMembershipCard() {
               transition={{ type: "spring", stiffness: 300, damping: 25 }}
               className={`relative w-full max-w-md h-64 sm:h-72 rounded-3xl p-6 sm:p-8 bg-gradient-to-br ${activeTier.gradient} border ${activeTier.border} shadow-[0_25px_60px_rgba(0,0,0,0.8)] cursor-grab flex flex-col justify-between overflow-hidden select-none`}
             >
-              {/* Metallic Iridescent Sheen */}
+              {/* Metallic Iridescent Sheen & Dynamic Foil Glare */}
               <div
-                className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none"
+                className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/15 to-transparent pointer-events-none transition-transform duration-150"
                 style={{
                   transform: `translate(${rotateY * 4}px, ${rotateX * 4}px)`,
+                }}
+              />
+              <div
+                className="absolute -inset-24 bg-[radial-gradient(circle,rgba(56,189,248,0.2)_0%,transparent_55%)] pointer-events-none"
+                style={{
+                  transform: `translate(${rotateY * 7}px, ${rotateX * 7}px)`,
                 }}
               />
 
@@ -181,3 +197,4 @@ export default function VipMembershipCard() {
     </section>
   );
 }
+
