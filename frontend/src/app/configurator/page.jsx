@@ -7,6 +7,7 @@ import { ArrowLeft, Check, ArrowRight, ShieldCheck } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PreorderModal from "@/components/PreorderModal";
+import { useCurrency } from "@/context/CurrencyContext";
 
 const MODELS = [
   {
@@ -113,6 +114,7 @@ const INTERIORS = [
 ];
 
 export default function ConfiguratorPage() {
+  const { formatPrice } = useCurrency();
   const [selectedModel, setSelectedModel] = useState(MODELS[0]);
   const [selectedPaint, setSelectedPaint] = useState(PAINTS[0]);
   const [selectedWheel, setSelectedWheel] = useState(WHEELS[0]);
@@ -171,11 +173,18 @@ export default function ConfiguratorPage() {
 
                 {/* Real Photorealistic Vehicle Image with Subtle Reactive Tint */}
                 <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-neutral-950 shadow-inner">
-                  <img
-                    src={`/images/cars/${selectedModel.id}.jpg`}
-                    alt={selectedModel.name}
-                    className="w-full h-full object-cover object-center transition-all duration-500"
-                  />
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={selectedModel.id}
+                      src={`/images/cars/${selectedModel.id}.jpg`}
+                      alt={selectedModel.name}
+                      initial={{ opacity: 0.4, scale: 1.04 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0.4 }}
+                      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                      className="w-full h-full object-cover object-center"
+                    />
+                  </AnimatePresence>
                   <div
                     className="absolute inset-0 pointer-events-none mix-blend-color opacity-25 transition-all duration-500"
                     style={{ backgroundColor: selectedPaint.hex }}
@@ -216,9 +225,14 @@ export default function ConfiguratorPage() {
                   <span className="text-[10px] font-mono uppercase text-neutral-400 block">
                     TOTAL PURCHASE VALUATION
                   </span>
-                  <span className="text-2xl sm:text-3xl font-display font-black text-neutral-900 dark:text-white">
-                    ${totalPrice.toLocaleString()}
-                  </span>
+                  <motion.span
+                    key={totalPrice}
+                    initial={{ opacity: 0.6, y: 4 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="text-2xl sm:text-3xl font-display font-black text-neutral-900 dark:text-white block"
+                  >
+                    {formatPrice(totalPrice)}
+                  </motion.span>
                 </div>
 
                 <button
