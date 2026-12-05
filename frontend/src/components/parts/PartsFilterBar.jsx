@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import {
   Search,
   Filter,
@@ -154,14 +155,21 @@ export default function PartsFilterBar({
               key={cat.id}
               type="button"
               onClick={() => onCategoryChange(cat.id)}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-all duration-200 cursor-pointer ${
+              className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-medium tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                 isActive
-                  ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 font-semibold shadow-sm"
+                  ? "text-white dark:text-neutral-950 font-semibold"
                   : "bg-white/80 dark:bg-white/[0.04] text-neutral-600 dark:text-neutral-300 border border-neutral-200/80 dark:border-white/10 hover:border-neutral-300 dark:hover:border-white/20"
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
-              <span>{cat.name}</span>
+              {isActive && (
+                <motion.span
+                  layoutId="partsFilterActiveCategoryPill"
+                  transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-neutral-900 dark:bg-white shadow-sm"
+                />
+              )}
+              <Icon className="relative z-10 w-3.5 h-3.5" />
+              <span className="relative z-10">{cat.name}</span>
             </button>
           );
         })}
