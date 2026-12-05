@@ -1,6 +1,7 @@
 "use client";
 
-import { ShieldCheck, Sparkles, Award, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
+import { ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
 
 export default function OemBadge({
   brand = "Factory OEM",
@@ -21,7 +22,9 @@ export default function OemBadge({
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       {/* OEM Certified Stamp */}
-      <div
+      <motion.div
+        whileHover={{ scale: 1.04 }}
+        transition={{ type: "spring", stiffness: 400, damping: 24 }}
         className={`inline-flex items-center font-mono font-medium rounded-full border transition-all ${sizeClasses} ${
           isBespoke
             ? "border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400"
@@ -32,7 +35,7 @@ export default function OemBadge({
         <span className="tracking-tight uppercase font-semibold">
           {brand} Certified
         </span>
-      </div>
+      </motion.div>
 
       {/* Hologram Anti-Counterfeit Serial */}
       {showHologram && hologramCode && (
