@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useCart } from "@/context/CartContext";
 import { CheckCircle2, AlertTriangle, Car, Search, RefreshCw, Sparkles } from "lucide-react";
 
@@ -162,12 +163,20 @@ export default function FitmentChecker({ onFilterByVehicle, activeVehicle }) {
       </div>
 
       {/* Verification Feedback Banner */}
-      {verificationResult && (
-        <div className="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-2.5 text-xs text-emerald-700 dark:text-emerald-300 font-mono animate-fade-in">
-          <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
-          <span>{verificationResult.message}</span>
-        </div>
-      )}
+      <AnimatePresence>
+        {verificationResult && (
+          <motion.div
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            transition={{ duration: 0.25 }}
+            className="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center gap-2.5 text-xs text-emerald-700 dark:text-emerald-300 font-mono"
+          >
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-500" />
+            <span>{verificationResult.message}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
