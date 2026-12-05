@@ -38,6 +38,14 @@ import ShowroomDirectory from "@/components/ShowroomDirectory";
 import ConciergeFaq from "@/components/ConciergeFaq";
 import AcousticCabinVisualizer from "@/components/AcousticCabinVisualizer";
 import SectionReveal from "@/components/SectionReveal";
+import LuxuryMarquee from "@/components/LuxuryMarquee";
+import FleetCompareStrip from "@/components/FleetCompareStrip";
+import DynoPowerCurve from "@/components/DynoPowerCurve";
+import BatteryThermalMonitor from "@/components/BatteryThermalMonitor";
+import SuspensionVisualizer from "@/components/SuspensionVisualizer";
+import CarbonWeaveExplorer from "@/components/CarbonWeaveExplorer";
+import CollectorTestimonialsCarousel from "@/components/CollectorTestimonialsCarousel";
+import ConciergeAppointmentModal from "@/components/ConciergeAppointmentModal";
 
 export default function HomePage() {
   const [isReserveModalOpen, setIsReserveModalOpen] = useState(false);
@@ -45,6 +53,7 @@ export default function HomePage() {
   const [isCompareModalOpen, setIsCompareModalOpen] = useState(false);
   const [isTrackModalOpen, setIsTrackModalOpen] = useState(false);
   const [isChatModalOpen, setIsChatModalOpen] = useState(false);
+  const [isAppointmentModalOpen, setIsAppointmentModalOpen] = useState(false);
   const [selectedVehicle, setSelectedVehicle] = useState(null);
   const [selectedHireCar, setSelectedHireCar] = useState(null);
 
@@ -71,6 +80,12 @@ export default function HomePage() {
       {/* Client Guarantees & White-Glove Logistics Strip */}
       <TelemetryStrip />
 
+      {/* Continuous Luxury Partner Marquee */}
+      <LuxuryMarquee />
+
+      {/* Fleet Key Performance Metrics */}
+      <FleetCompareStrip />
+
       {/* 360° Virtual Turntable Studio */}
       <Vehicle360Viewer />
 
@@ -91,6 +106,26 @@ export default function HomePage() {
 
       {/* Dynamic Driving Calibration */}
       <InteractiveDriveMode />
+
+      {/* Chassis Dynamometer Torque Curve */}
+      <SectionReveal>
+        <DynoPowerCurve />
+      </SectionReveal>
+
+      {/* Solid-State Dielectric Thermal Core */}
+      <SectionReveal>
+        <BatteryThermalMonitor />
+      </SectionReveal>
+
+      {/* Adaptive Hydraulic Suspension Geometry */}
+      <SectionReveal>
+        <SuspensionVisualizer />
+      </SectionReveal>
+
+      {/* Autoclave Monocoque Carbon Layup */}
+      <SectionReveal>
+        <CarbonWeaveExplorer />
+      </SectionReveal>
 
       {/* Real-World Climatic Range Simulator */}
       <RangeWeatherSimulator />
@@ -152,15 +187,24 @@ export default function HomePage() {
       {/* Press & Collector Appraisals */}
       <ReviewsSection />
 
+      {/* Owner Chronicles Carousel */}
+      <SectionReveal>
+        <CollectorTestimonialsCarousel />
+      </SectionReveal>
+
       {/* Client Concierge FAQ */}
       <SectionReveal>
         <ConciergeFaq />
       </SectionReveal>
 
       {/* Footer */}
-      <Footer onOpenReserve={() => handleOpenReserve()} />
+      <Footer onOpenReserve={() => setIsAppointmentModalOpen(true)} />
 
       {/* Modals & Drawers */}
+      <ConciergeAppointmentModal
+        isOpen={isAppointmentModalOpen}
+        onClose={() => setIsAppointmentModalOpen(false)}
+      />
       <PreorderModal
         isOpen={isReserveModalOpen}
         initialModel={selectedVehicle}
