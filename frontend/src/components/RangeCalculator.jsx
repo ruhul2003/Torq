@@ -115,7 +115,7 @@ export default function RangeCalculator() {
                       : "border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-400"
                   }`}
                 >
-                  <span className="block font-bold">20" AeroDisc Forge</span>
+                  <span className="block font-bold">20&quot; AeroDisc Forge</span>
                   <span className="text-[10px] opacity-75">Max range optimization</span>
                 </button>
                 <button
@@ -127,7 +127,7 @@ export default function RangeCalculator() {
                       : "border-neutral-200 dark:border-white/10 text-neutral-600 dark:text-neutral-400"
                   }`}
                 >
-                  <span className="block font-bold">22" Carbon Track Spec</span>
+                  <span className="block font-bold">22&quot; Carbon Track Spec</span>
                   <span className="text-[10px] opacity-75">Maximum lateral corner grip</span>
                 </button>
               </div>
@@ -178,9 +178,9 @@ export default function RangeCalculator() {
               <div className="py-8 flex items-baseline gap-2">
                 <motion.span
                   key={estimatedRange}
-                  initial={{ opacity: 0.6, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.2 }}
+                  initial={{ opacity: 0.4, y: 8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
                   className="font-display font-black text-6xl sm:text-8xl tracking-tight text-neutral-950 dark:text-white"
                 >
                   {estimatedRange}
