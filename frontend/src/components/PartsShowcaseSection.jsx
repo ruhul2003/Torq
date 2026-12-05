@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowUpRight, ShieldCheck, Sparkles, Truck, Wrench, ChevronRight } from "lucide-react";
 import { PARTS_INVENTORY } from "@/data/partsInventory";
 
@@ -36,12 +37,19 @@ export default function PartsShowcaseSection() {
 
         {/* Featured Showcase Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {featuredParts.map((part) => (
-            <Link
+          {featuredParts.map((part, idx) => (
+            <motion.div
               key={part.slug}
-              href="/parts"
-              className="group relative rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-neutral-50/50 dark:bg-white/[0.02] p-4 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-white/25 hover:shadow-xl transition-all duration-300"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -6, transition: { duration: 0.22 } }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
             >
+              <Link
+                href="/parts"
+                className="group relative h-full rounded-2xl border border-neutral-200/80 dark:border-white/10 bg-neutral-50/50 dark:bg-white/[0.02] p-4 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-white/25 hover:shadow-xl transition-all duration-300"
+              >
               <div>
                 <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 mb-4">
                   <img
@@ -74,7 +82,8 @@ export default function PartsShowcaseSection() {
                   <ChevronRight className="w-3.5 h-3.5" />
                 </span>
               </div>
-            </Link>
+              </Link>
+            </motion.div>
           ))}
         </div>
 
