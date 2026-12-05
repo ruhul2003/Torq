@@ -76,11 +76,14 @@ export default function PowertrainVectoring() {
             {SCENARIOS.map((scenario) => {
               const isSelected = activeScenario.id === scenario.id;
               return (
-                <button
+                <motion.button
                   key={scenario.id}
                   type="button"
+                  whileHover={{ x: 4 }}
+                  whileTap={{ scale: 0.99 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 24 }}
                   onClick={() => setActiveScenario(scenario)}
-                  className={`w-full text-left p-5 rounded-xl border transition-all duration-300 cursor-pointer ${
+                  className={`w-full text-left p-5 rounded-xl border transition-colors duration-300 cursor-pointer ${
                     isSelected
                       ? "bg-white dark:bg-neutral-900 border-neutral-900 dark:border-white shadow-md"
                       : "bg-white/40 dark:bg-white/[0.01] border-neutral-200 dark:border-white/5 hover:border-neutral-300 dark:hover:border-white/10"
@@ -100,7 +103,7 @@ export default function PowertrainVectoring() {
                   <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                     {scenario.description}
                   </p>
-                </button>
+                </motion.button>
               );
             })}
 
