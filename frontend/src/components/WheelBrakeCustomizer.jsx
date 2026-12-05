@@ -47,21 +47,29 @@ export default function WheelBrakeCustomizer() {
             <div className="lg:col-span-7 flex flex-col items-center justify-center relative p-8 bg-black/50 rounded-2xl border border-white/10 h-80 overflow-hidden">
               <div className="relative w-56 h-56 flex items-center justify-center">
                 {/* Brake Rotor Disc */}
-                <div className="w-48 h-48 rounded-full border-4 border-dashed border-neutral-600 bg-neutral-800 flex items-center justify-center shadow-inner relative">
-                  {/* Caliper */}
-                  <motion.div
-                    className="absolute top-2 right-2 w-16 h-12 rounded-xl shadow-lg flex items-center justify-center font-bold text-[9px] text-black font-mono"
-                    style={{ backgroundColor: activeCaliper.hex }}
-                    animate={{ scale: [0.95, 1] }}
-                    transition={{ duration: 0.2 }}
-                  >
-                    TORQ
-                  </motion.div>
+                <motion.div
+                  key={activeWheel.id}
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+                  className="w-48 h-48 rounded-full border-4 border-dashed border-neutral-600 bg-neutral-800 flex items-center justify-center shadow-inner relative"
+                >
                   {/* Hub Center */}
                   <div className="w-16 h-16 rounded-full bg-neutral-900 border-2 border-white/20 flex items-center justify-center text-xs font-bold text-white">
                     T
                   </div>
-                </div>
+                </motion.div>
+
+                {/* Caliper */}
+                <motion.div
+                  key={activeCaliper.id}
+                  className="absolute top-6 right-5 w-16 h-12 rounded-xl shadow-lg flex items-center justify-center font-bold text-[9px] text-black font-mono z-10"
+                  style={{ backgroundColor: activeCaliper.hex }}
+                  initial={{ scale: 0.85, rotate: -6 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: "spring", stiffness: 380, damping: 20 }}
+                >
+                  TORQ
+                </motion.div>
 
                 {/* Outer Wheel Rim Ring */}
                 <div className="absolute inset-0 rounded-full border-4 border-white/20 pointer-events-none" />
