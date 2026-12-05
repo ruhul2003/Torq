@@ -137,10 +137,16 @@ export default function FinancingCalculator() {
             <div className="text-xs font-mono text-neutral-400 uppercase">
               ESTIMATED MONTHLY DISBURSEMENT
             </div>
-            <div className="text-4xl sm:text-5xl font-display font-extrabold text-emerald-400 font-mono">
+            <motion.div
+              key={monthlyPayment}
+              initial={{ opacity: 0.5, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ type: "spring", stiffness: 320, damping: 24 }}
+              className="text-4xl sm:text-5xl font-display font-extrabold text-emerald-400 font-mono"
+            >
               {formatPrice(monthlyPayment)}
               <span className="text-xs text-neutral-400 font-normal"> /mo</span>
-            </div>
+            </motion.div>
             <div className="text-xs text-neutral-400">
               *Based on {termMonths} months at {(apr * 100).toFixed(1)}% APR indicative rate
             </div>
