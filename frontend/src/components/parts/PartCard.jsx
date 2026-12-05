@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
+import { motion } from "framer-motion";
 import { useCart } from "@/context/CartContext";
 import OemBadge from "./OemBadge";
 import {
@@ -39,9 +39,10 @@ export default function PartCard({ part, onOpenDetail }) {
     : 0;
 
   return (
-    <div
+    <motion.div
+      whileHover={{ y: -6, transition: { duration: 0.22 } }}
       onClick={() => onOpenDetail && onOpenDetail(part)}
-      className="group relative flex flex-col rounded-2xl border border-neutral-200/90 dark:border-white/10 bg-white dark:bg-[#0c0e14] overflow-hidden hover:shadow-xl hover:border-neutral-400 dark:hover:border-white/25 transition-all duration-300 cursor-pointer"
+      className="group relative flex flex-col rounded-2xl border border-neutral-200/90 dark:border-white/10 bg-white dark:bg-[#0c0e14] overflow-hidden hover:shadow-xl hover:border-neutral-400 dark:hover:border-white/25 transition-colors duration-300 cursor-pointer"
     >
       {/* Image Thumbnail with Overlay Badges */}
       <div className="relative w-full aspect-[16/10] bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
@@ -153,14 +154,16 @@ export default function PartCard({ part, onOpenDetail }) {
               <Eye className="w-4 h-4" />
             </button>
 
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.94 }}
               onClick={handleAddToCart}
               disabled={part.stockQuantity === 0}
-              className={`h-9 px-3.5 rounded-xl font-semibold text-xs tracking-wider uppercase flex items-center gap-1.5 transition-all duration-200 shadow-sm cursor-pointer ${
+              className={`h-9 px-3.5 rounded-xl font-semibold text-xs tracking-wider uppercase flex items-center gap-1.5 transition-colors duration-200 shadow-sm cursor-pointer ${
                 justAdded
                   ? "bg-emerald-600 text-white"
-                  : "bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100 active:scale-95"
+                  : "bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-950 dark:hover:bg-neutral-100"
               } disabled:opacity-40 disabled:cursor-not-allowed`}
             >
               {justAdded ? (
@@ -174,10 +177,10 @@ export default function PartCard({ part, onOpenDetail }) {
                   <span>Cart</span>
                 </>
               )}
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
