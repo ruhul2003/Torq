@@ -75,10 +75,36 @@ export default function GlobalLogisticsTracker() {
             </div>
           </div>
 
+          {/* Animated Transit Progress Bar */}
+          <div className="mb-6">
+            <div className="flex items-center justify-between text-[10px] font-mono text-neutral-400 mb-1.5">
+              <span>STUTTGART FACTORY</span>
+              <span className="text-sky-400">62% TRANSIT COMPLETE</span>
+              <span>CLIENT ESTATE</span>
+            </div>
+            <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+              <motion.div
+                initial={{ width: 0 }}
+                whileInView={{ width: "62%" }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                className="h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-cyan-300"
+              />
+            </div>
+          </div>
+
           {/* Timeline steps */}
           <div className="grid grid-cols-1 md:grid-cols-5 gap-4 relative">
             {STAGES.map((st, i) => (
-              <div key={i} className="relative flex flex-col items-start p-4 rounded-2xl bg-white/[0.02] border border-white/5">
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: i * 0.08 }}
+                whileHover={{ y: -3 }}
+                className="relative flex flex-col items-start p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 transition-colors"
+              >
                 <div className="flex items-center gap-2 mb-2">
                   {st.status === "completed" ? (
                     <CheckCircle className="w-4 h-4 text-emerald-400 shrink-0" />
@@ -94,7 +120,7 @@ export default function GlobalLogisticsTracker() {
                   <MapPin className="w-3 h-3 text-sky-400" />
                   <span>{st.location}</span>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
