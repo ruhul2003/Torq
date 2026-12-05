@@ -20,9 +20,9 @@ export default function ThemeToggle({ className = "", isSolid = true, showLabel 
     <motion.button
       type="button"
       onClick={toggleTheme}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.94 }}
-      transition={{ type: "spring", stiffness: 400, damping: 20 }}
+      whileHover={{ scale: 1.08, boxShadow: isDark ? "0 0 22px rgba(56,189,248,0.35)" : "0 0 18px rgba(245,158,11,0.28)" }}
+      whileTap={{ scale: 0.92 }}
+      transition={{ type: "spring", stiffness: 420, damping: 20 }}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={`relative rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
         showLabel
