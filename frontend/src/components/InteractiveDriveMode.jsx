@@ -196,8 +196,9 @@ export default function InteractiveDriveMode() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
+                  whileHover={{ y: -3 }}
                   transition={{ duration: 0.3 }}
-                  className="p-4 rounded-xl border border-neutral-200/60 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02]"
+                  className="p-4 rounded-xl border border-neutral-200/60 dark:border-white/5 hover:border-sky-500/40 bg-black/[0.02] dark:bg-white/[0.02] transition-colors"
                 >
                   <span className="text-[10px] font-mono uppercase text-neutral-400 tracking-wider block mb-1">
                     V-MAX CEILING
@@ -210,8 +211,9 @@ export default function InteractiveDriveMode() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
+                  whileHover={{ y: -3 }}
                   transition={{ duration: 0.3, delay: 0.05 }}
-                  className="p-4 rounded-xl border border-neutral-200/60 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02]"
+                  className="p-4 rounded-xl border border-neutral-200/60 dark:border-white/5 hover:border-sky-500/40 bg-black/[0.02] dark:bg-white/[0.02] transition-colors"
                 >
                   <span className="text-[10px] font-mono uppercase text-neutral-400 tracking-wider block mb-1">
                     DAMPING PROFILE
@@ -224,8 +226,9 @@ export default function InteractiveDriveMode() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
+                  whileHover={{ y: -3 }}
                   transition={{ duration: 0.3, delay: 0.1 }}
-                  className="p-4 rounded-xl border border-neutral-200/60 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02]"
+                  className="p-4 rounded-xl border border-neutral-200/60 dark:border-white/5 hover:border-sky-500/40 bg-black/[0.02] dark:bg-white/[0.02] transition-colors"
                 >
                   <span className="text-[10px] font-mono uppercase text-neutral-400 tracking-wider block mb-1">
                     ACTIVE AERO WING
@@ -238,8 +241,9 @@ export default function InteractiveDriveMode() {
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
+                  whileHover={{ y: -3 }}
                   transition={{ duration: 0.3, delay: 0.15 }}
-                  className="p-4 rounded-xl border border-neutral-200/60 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02]"
+                  className="p-4 rounded-xl border border-neutral-200/60 dark:border-white/5 hover:border-emerald-500/40 bg-black/[0.02] dark:bg-white/[0.02] transition-colors"
                 >
                   <span className="text-[10px] font-mono uppercase text-neutral-400 tracking-wider block mb-1">
                     THERMAL EFFICIENCY
