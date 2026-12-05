@@ -69,7 +69,10 @@ export default function TelemetryDiagnostics() {
               )}
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[10px] font-mono text-neutral-400">{t.pos}</span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+                </span>
               </div>
               <div className="text-2xl font-bold font-mono text-white">
                 {t.psi} <span className="text-xs text-neutral-400 font-normal">PSI</span>
