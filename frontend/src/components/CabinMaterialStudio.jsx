@@ -65,8 +65,8 @@ export default function CabinMaterialStudio() {
                   key={i}
                   className="absolute w-1 h-1 bg-white rounded-full shadow-[0_0_8px_#ffffff]"
                   style={{
-                    top: `${Math.random() * 85}%`,
-                    left: `${Math.random() * 95}%`,
+                    top: `${((i * 37) % 83) + 2}%`,
+                    left: `${((i * 53) % 93) + 2}%`,
                   }}
                   animate={{
                     opacity: [0.2, 1, 0.3],
@@ -74,8 +74,8 @@ export default function CabinMaterialStudio() {
                   }}
                   transition={{
                     repeat: Infinity,
-                    duration: 1.5 + Math.random() * 2.5,
-                    delay: Math.random() * 2,
+                    duration: 1.6 + (i % 5) * 0.45,
+                    delay: (i % 7) * 0.25,
                   }}
                 />
               ))}
@@ -111,11 +111,13 @@ export default function CabinMaterialStudio() {
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
                   {LEATHERS.map((l) => (
-                    <button
+                    <motion.button
                       key={l.id}
                       type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.97 }}
                       onClick={() => setActiveLeather(l)}
-                      className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition-all cursor-pointer ${
+                      className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition-colors cursor-pointer ${
                         activeLeather.id === l.id
                           ? "bg-white/15 border-amber-400/80 shadow-md ring-1 ring-amber-400/50"
                           : "bg-white/5 border-white/10 hover:border-white/20"
@@ -126,7 +128,7 @@ export default function CabinMaterialStudio() {
                         style={{ backgroundColor: l.color }}
                       />
                       <span className="text-xs font-medium text-white truncate">{l.name}</span>
-                    </button>
+                    </motion.button>
                   ))}
                 </div>
               </div>
