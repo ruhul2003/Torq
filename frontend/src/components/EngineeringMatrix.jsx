@@ -93,20 +93,30 @@ export default function EngineeringMatrix() {
             const isSelected = activePillar.id === pillar.id;
             const Icon = pillar.icon;
             return (
-              <button
+              <motion.button
                 key={pillar.id}
                 type="button"
+                whileHover={{ y: -4 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 360, damping: 24 }}
                 onClick={() => setActivePillar(pillar)}
-                className={`p-6 rounded-2xl border text-left transition-all duration-300 cursor-pointer flex flex-col justify-between ${
+                className={`relative p-6 rounded-2xl border text-left transition-colors duration-300 cursor-pointer flex flex-col justify-between ${
                   isSelected
-                    ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-xl scale-[1.02]"
+                    ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 border-neutral-900 dark:border-white shadow-xl"
                     : "bg-white/70 dark:bg-white/[0.02] border-neutral-200 dark:border-white/10 hover:border-neutral-300 dark:hover:border-white/20 text-neutral-800 dark:text-neutral-200"
                 }`}
               >
+                {isSelected && (
+                  <motion.span
+                    layoutId="engineeringPillarOutline"
+                    transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                    className="absolute -inset-[1px] rounded-2xl border-2 border-sky-400 pointer-events-none"
+                  />
+                )}
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono font-bold opacity-60">
-                      // {pillar.number}
+                      {"//"} {pillar.number}
                     </span>
                     <Icon className={`w-5 h-5 ${isSelected ? "text-sky-400 dark:text-sky-600" : "text-neutral-400"}`} />
                   </div>
@@ -125,7 +135,7 @@ export default function EngineeringMatrix() {
                   </div>
                   <ArrowRight className="w-4 h-4 opacity-50" />
                 </div>
-              </button>
+              </motion.button>
             );
           })}
         </div>
