@@ -3,11 +3,15 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Heart } from "lucide-react";
 import { INVENTORY, INVENTORY_CATEGORIES } from "@/data/inventory";
+import { useGarage } from "@/context/GarageContext";
+import { useToast } from "@/context/ToastContext";
 
 export default function InventoryGallery({ onSelectVehicle }) {
   const [activeCategory, setActiveCategory] = useState("all");
+  const { toggleSaveVehicle, isSaved } = useGarage();
+  const { showToast } = useToast();
 
   const filteredVehicles = useMemo(() => {
     if (activeCategory === "all") return INVENTORY;
@@ -108,10 +112,33 @@ export default function InventoryGallery({ onSelectVehicle }) {
                       {car.status}
                     </span>
                   </div>
-                  <div className="absolute top-2.5 right-2.5">
+                  <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
                     <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider bg-black/60 text-white backdrop-blur-md border border-white/10">
                       {car.categoryLabel}
                     </span>
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        const wasSaved = isSaved(car.id);
+                        toggleSaveVehicle(car);
+                        showToast(
+                          wasSaved
+                            ? `${car.name} removed from Private Garage.`
+                            : `${car.name} saved to Private Garage.`,
+                          "success",
+                          "Garage Vault"
+                        );
+                      }}
+                      className={`p-1.5 rounded-full backdrop-blur-md border transition-colors cursor-pointer ${
+                        isSaved(car.id)
+                          ? "bg-rose-500/90 border-rose-400 text-white"
+                          : "bg-black/60 border-white/15 text-white/80 hover:text-rose-400"
+                      }`}
+                      title="Save to Private Garage"
+                    >
+                      <Heart className={`w-3 h-3 ${isSaved(car.id) ? "fill-current" : ""}`} />
+                    </button>
                   </div>
                 </div>
 
