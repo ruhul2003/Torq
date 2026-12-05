@@ -73,10 +73,15 @@ export default function HireShowcaseSection({ onOpenHire }) {
 
         {/* 3 Showcase Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-          {FEATURED_HIRES.map((car) => (
-            <div
+          {FEATURED_HIRES.map((car, idx) => (
+            <motion.div
               key={car.slug}
-              className="group rounded-3xl overflow-hidden border border-neutral-200/80 dark:border-white/10 bg-neutral-50/50 dark:bg-white/[0.02] hover:border-neutral-400 dark:hover:border-white/25 transition-all duration-300 flex flex-col justify-between shadow-sm hover:shadow-xl"
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              whileHover={{ y: -6, transition: { duration: 0.25 } }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="group rounded-3xl overflow-hidden border border-neutral-200/80 dark:border-white/10 bg-neutral-50/50 dark:bg-white/[0.02] hover:border-neutral-400 dark:hover:border-white/25 transition-colors duration-300 flex flex-col justify-between shadow-sm hover:shadow-xl"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-neutral-200 dark:bg-neutral-800">
                 <Image
@@ -137,7 +142,7 @@ export default function HireShowcaseSection({ onOpenHire }) {
                   </button>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
