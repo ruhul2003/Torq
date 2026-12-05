@@ -115,11 +115,17 @@ export default function CartDrawer({ onProceedToCheckout }) {
                   </button>
                 </div>
               ) : (
-                items.map((item) => (
-                  <div
-                    key={item._id || item.partNumber}
-                    className="flex gap-3.5 p-3 rounded-2xl border border-neutral-100 dark:border-white/5 bg-neutral-50/50 dark:bg-white/[0.02]"
-                  >
+                <AnimatePresence initial={false}>
+                  {items.map((item) => (
+                    <motion.div
+                      key={item._id || item.partNumber}
+                      layout
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, x: 40, scale: 0.95 }}
+                      transition={{ duration: 0.22 }}
+                      className="flex gap-3.5 p-3 rounded-2xl border border-neutral-100 dark:border-white/5 bg-neutral-50/50 dark:bg-white/[0.02]"
+                    >
                     {/* Thumbnail */}
                     <div className="relative w-20 h-20 rounded-xl overflow-hidden bg-neutral-200 dark:bg-neutral-800 shrink-0">
                       <img
@@ -186,8 +192,9 @@ export default function CartDrawer({ onProceedToCheckout }) {
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))
+                    </motion.div>
+                  ))}
+                </AnimatePresence>
               )}
             </div>
 
