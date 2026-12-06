@@ -18,7 +18,11 @@ export default function SpecSheetCardExporter({ vehicle }) {
   };
 
   return (
-    <div className="p-6 sm:p-8 rounded-3xl bg-neutral-900 border border-white/10 text-white my-8">
+    <motion.div
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.25 }}
+      className="p-6 sm:p-8 rounded-3xl bg-neutral-900 border border-white/10 hover:border-sky-500/30 transition-colors text-white my-8"
+    >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
         <div>
           <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
@@ -67,6 +71,6 @@ export default function SpecSheetCardExporter({ vehicle }) {
           <div className="text-emerald-400 font-bold mt-1">48 : 52 F/R</div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }
