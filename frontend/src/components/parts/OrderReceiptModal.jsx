@@ -61,9 +61,14 @@ export default function OrderReceiptModal({ isOpen, order, onClose }) {
 
             {/* Success Hero */}
             <div className="text-center pb-6 border-b border-neutral-200 dark:border-white/10">
-              <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto mb-3">
+              <motion.div
+                initial={{ scale: 0, rotate: -15 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto mb-3"
+              >
                 <CheckCircle2 className="w-8 h-8" />
-              </div>
+              </motion.div>
               <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-600 dark:text-emerald-400 font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">
                 Payment Escrow Secured
               </span>
