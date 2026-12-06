@@ -46,6 +46,15 @@ import SuspensionVisualizer from "@/components/SuspensionVisualizer";
 import CarbonWeaveExplorer from "@/components/CarbonWeaveExplorer";
 import CollectorTestimonialsCarousel from "@/components/CollectorTestimonialsCarousel";
 import ConciergeAppointmentModal from "@/components/ConciergeAppointmentModal";
+import BrakeThermalGauge from "@/components/BrakeThermalGauge";
+import SteeringTelemetryWidget from "@/components/SteeringTelemetryWidget";
+import DeliveryCountdownBanner from "@/components/DeliveryCountdownBanner";
+import WarrantyCoverageMatrix from "@/components/WarrantyCoverageMatrix";
+import ConciergeSpeedDial from "@/components/ConciergeSpeedDial";
+import AudioExhaustToggle from "@/components/AudioExhaustToggle";
+import AeroDownforceMeter from "@/components/AeroDownforceMeter";
+import BespokeStitchPreview from "@/components/BespokeStitchPreview";
+import TrackTelemetryStrip from "@/components/TrackTelemetryStrip";
 
 export default function HomePage() {
   const [isReserveModalOpen, setIsReserveModalOpen] = useState(false);
@@ -135,6 +144,11 @@ export default function HomePage() {
         <CabinMaterialStudio />
       </SectionReveal>
 
+      {/* Hand-Sewn Contrast Stitching Preview */}
+      <SectionReveal>
+        <BespokeStitchPreview />
+      </SectionReveal>
+
       {/* Paint-to-Sample Bespoke Livery Studio */}
       <SectionReveal>
         <PaintLiveryStudio />
@@ -143,6 +157,26 @@ export default function HomePage() {
       {/* Spatial Acoustic Cockpit Mastering */}
       <SectionReveal>
         <AcousticCabinVisualizer />
+      </SectionReveal>
+
+      {/* Exhaust Valve Sound Mode Control */}
+      <SectionReveal>
+        <AudioExhaustToggle />
+      </SectionReveal>
+
+      {/* Active Ground Effect Downforce Meter */}
+      <SectionReveal>
+        <AeroDownforceMeter />
+      </SectionReveal>
+
+      {/* Carbon Ceramic Brake Thermal Window */}
+      <SectionReveal>
+        <BrakeThermalGauge />
+      </SectionReveal>
+
+      {/* Steering Angle & Lateral G Telemetry */}
+      <SectionReveal>
+        <SteeringTelemetryWidget />
       </SectionReveal>
 
       {/* Live Chassis Telemetry Diagnostics */}
@@ -165,6 +199,12 @@ export default function HomePage() {
       {/* Certified Circuit Lap Telemetry Leaderboard */}
       <LapRecordsLeaderboard />
 
+      {/* Circuit Telemetry Strip */}
+      <TrackTelemetryStrip />
+
+      {/* Q1 Allocation Countdown Banner */}
+      <DeliveryCountdownBanner />
+
       {/* Engineering Lineage Timeline */}
       <SectionReveal>
         <HeritageTimeline />
@@ -181,8 +221,16 @@ export default function HomePage() {
       {/* Syndicate Holographic VIP Membership Card */}
       <VipMembershipCard />
 
+      {/* Ownership Assurance Tiers */}
+      <SectionReveal>
+        <WarrantyCoverageMatrix />
+      </SectionReveal>
+
       {/* Luxury Purchase Experience */}
       <LuxuryServices />
+
+      {/* Quick Concierge Speed Dial */}
+      <ConciergeSpeedDial />
 
       {/* Press & Collector Appraisals */}
       <ReviewsSection />
