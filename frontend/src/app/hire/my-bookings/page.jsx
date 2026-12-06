@@ -167,9 +167,11 @@ export default function MyBookingsPage() {
                   <motion.div
                     key={hire._id || hire.hireNumber}
                     layout
-                    initial={{ opacity: 0, y: 15 }}
+                    initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.02] border border-neutral-200/80 dark:border-white/10 shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6"
+                    whileHover={{ y: -3, transition: { duration: 0.2 } }}
+                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-white/[0.02] border border-neutral-200/80 dark:border-white/10 hover:border-sky-500/30 shadow-sm hover:shadow-lg transition-colors flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6"
                   >
                     {/* Vehicle & Status Section */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
