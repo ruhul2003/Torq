@@ -11,8 +11,10 @@ export default function CurrencySelector() {
 
   return (
     <div className="relative inline-block text-left">
-      <button
+      <motion.button
         type="button"
+        whileHover={{ scale: 1.04 }}
+        whileTap={{ scale: 0.95 }}
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full border border-neutral-200/80 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/10 text-xs font-mono font-medium text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
         title="Switch Currency / Crypto"
@@ -20,7 +22,7 @@ export default function CurrencySelector() {
         <span className="text-xs">{currency.flag}</span>
         <span>{currency.code}</span>
         <ChevronDown className={`w-3 h-3 text-neutral-400 transition-transform ${isOpen ? "rotate-180" : ""}`} />
-      </button>
+      </motion.button>
 
       <AnimatePresence>
         {isOpen && (
