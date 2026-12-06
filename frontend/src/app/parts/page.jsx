@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FitmentChecker from "@/components/parts/FitmentChecker";
@@ -48,9 +49,9 @@ export default function PartsPage() {
   // Fetch Parts on filter change
   useEffect(() => {
     let isMounted = true;
-    setLoading(true);
 
     const timer = setTimeout(async () => {
+      if (isMounted) setLoading(true);
       try {
         const filters = {
           category: activeCategory,
@@ -139,7 +140,7 @@ export default function PartsPage() {
             </h1>
 
             <p className="mt-4 text-sm sm:text-base text-neutral-300 leading-relaxed font-sans max-w-2xl">
-              Direct access to Weissach, Maranello, Woking, and Sant'Agata OEM engineering archives. Guaranteed authentic carbon-ceramic brakes, titanium exhaust systems, forged centerlock wheels, and bespoke aerodynamic assemblies.
+              Direct access to Weissach, Maranello, Woking, and Sant&apos;Agata OEM engineering archives. Guaranteed authentic carbon-ceramic brakes, titanium exhaust systems, forged centerlock wheels, and bespoke aerodynamic assemblies.
             </p>
 
             {/* Trust Badges Bar */}
@@ -224,7 +225,12 @@ export default function PartsPage() {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.35 }}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            >
               {parts.map((part) => (
                 <PartCard
                   key={part._id || part.partNumber}
@@ -232,7 +238,7 @@ export default function PartsPage() {
                   onOpenDetail={handleOpenDetail}
                 />
               ))}
-            </div>
+            </motion.div>
           )}
         </section>
 
