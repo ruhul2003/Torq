@@ -17,6 +17,7 @@ export default function TrackDriveBookingModal({ isOpen, onClose }) {
   const [telemetryPack, setTelemetryPack] = useState(true);
   const [helicopter, setHelicopter] = useState(false);
   const [step, setStep] = useState("form"); // "form" | "confirmed"
+  const [ticketRef] = useState(() => `TRQ-CORSA-${Math.floor(100000 + Math.random() * 900000)}`);
 
   if (!isOpen) return null;
 
@@ -161,7 +162,7 @@ export default function TrackDriveBookingModal({ isOpen, onClose }) {
                 Your private track reservation request for <span className="text-white font-semibold">{selectedCircuit.name}</span> has been dispatched to the TORQ Syndicate Racing Concierge.
               </p>
               <div className="mt-6 p-4 rounded-2xl bg-white/[0.03] border border-white/10 max-w-sm mx-auto font-mono text-xs text-neutral-300">
-                TICKET REF: #TRQ-CORSA-{Math.floor(100000 + Math.random() * 900000)}
+                TICKET REF: #{ticketRef}
               </div>
               <button
                 type="button"
