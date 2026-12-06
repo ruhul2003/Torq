@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { verifyPartCertificate } from "@/lib/api";
 import {
   ShieldCheck,
@@ -87,8 +88,16 @@ export default function AuthenticityLookup() {
       </form>
 
       {/* Verification Result Display */}
-      {result && (
-        <div className="mt-6">
+      <AnimatePresence mode="wait">
+        {result && (
+          <motion.div
+            key={result.authentic ? "authentic" : "unverified"}
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-6"
+          >
           {result.authentic ? (
             <div className="relative rounded-2xl border-2 border-amber-500/30 bg-gradient-to-br from-amber-500/[0.04] via-transparent to-sky-500/[0.04] p-6 shadow-inner">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-amber-500/20">
@@ -148,8 +157,9 @@ export default function AuthenticityLookup() {
               </span>
             </div>
           )}
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
