@@ -73,11 +73,18 @@ export default function PartDetailModal({ isOpen, part, onClose }) {
               <div className="md:col-span-6 bg-neutral-100 dark:bg-neutral-900 p-6 flex flex-col justify-between">
                 <div>
                   <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-inner border border-neutral-200/50 dark:border-white/10">
-                    <img
-                      src={images[selectedImage] || part.image}
-                      alt={part.name}
-                      className="w-full h-full object-cover object-center"
-                    />
+                    <AnimatePresence mode="wait">
+                      <motion.img
+                        key={images[selectedImage] || part.image}
+                        src={images[selectedImage] || part.image}
+                        alt={part.name}
+                        initial={{ opacity: 0.4, scale: 1.03 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0.4 }}
+                        transition={{ duration: 0.28 }}
+                        className="w-full h-full object-cover object-center"
+                      />
+                    </AnimatePresence>
                     <div className="absolute bottom-3 left-3">
                       <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded bg-black/70 text-white backdrop-blur-md border border-white/10">
                         {part.partNumber}
