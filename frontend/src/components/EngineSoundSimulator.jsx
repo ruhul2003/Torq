@@ -169,15 +169,17 @@ export default function EngineSoundSimulator() {
           {PROFILES.map((p) => {
             const isSelected = p.id === activeProfile.id;
             return (
-              <button
+              <motion.button
                 key={p.id}
                 type="button"
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => {
                   setActiveProfile(p);
                   setRpm(900);
                   if (oscRef.current) oscRef.current.type = p.type;
                 }}
-                className={`p-4 rounded-2xl border text-left transition-all duration-300 cursor-pointer ${
+                className={`relative p-4 rounded-2xl border text-left transition-colors duration-300 cursor-pointer ${
                   isSelected
                     ? "bg-white/[0.08] border-sky-500/60 shadow-[0_0_20px_rgba(56,189,248,0.15)] ring-1 ring-sky-500/50"
                     : "bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04]"
@@ -191,7 +193,7 @@ export default function EngineSoundSimulator() {
                 <div className="text-xs font-mono text-neutral-400 mt-1">
                   Redline: {p.redline.toLocaleString()} RPM
                 </div>
-              </button>
+              </motion.button>
             );
           })}
         </div>
