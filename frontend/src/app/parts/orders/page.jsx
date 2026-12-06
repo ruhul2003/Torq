@@ -1,5 +1,6 @@
 "use client";
 
+import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PartOrdersHistory from "@/components/parts/PartOrdersHistory";
@@ -37,7 +38,12 @@ export default function PartOrdersPage() {
         </div>
 
         {/* Dashboard Header */}
-        <div className="mb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-10"
+        >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-500/20 bg-sky-500/10 text-sky-500 font-mono text-[11px] uppercase tracking-wider mb-3">
             <Package className="w-3.5 h-3.5" />
             <span>Logistics Dispatch Telemetry</span>
@@ -48,7 +54,7 @@ export default function PartOrdersPage() {
           <p className="mt-2 text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-2xl">
             Review your authentic factory component orders, track white-glove enclosed transport carriers, and access holographic verification certificates.
           </p>
-        </div>
+        </motion.div>
 
         {/* Orders History Component */}
         <section className="mb-14">
