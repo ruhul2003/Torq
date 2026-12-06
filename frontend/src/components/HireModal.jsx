@@ -54,11 +54,9 @@ export default function HireModal({ isOpen, car, onClose }) {
   const router = useRouter();
 
   // Dates: default start tomorrow, end 3 days later
-  const tomorrowStr = new Date(Date.now() + 86400000).toISOString().split("T")[0];
-  const returnStr = new Date(Date.now() + 86400000 * 4).toISOString().split("T")[0];
-
+  const [tomorrowStr] = useState(() => new Date(Date.now() + 86400000).toISOString().split("T")[0]);
   const [startDate, setStartDate] = useState(tomorrowStr);
-  const [endDate, setEndDate] = useState(returnStr);
+  const [endDate, setEndDate] = useState(() => new Date(Date.now() + 86400000 * 4).toISOString().split("T")[0]);
   const [pickupLocation, setPickupLocation] = useState(LOCATIONS[0]);
   const [returnLocation, setReturnLocation] = useState(LOCATIONS[0]);
   const [chauffeurIncluded, setChauffeurIncluded] = useState(false);
@@ -221,9 +219,14 @@ export default function HireModal({ isOpen, car, onClose }) {
           {/* Success Screen */}
           {bookingSuccess ? (
             <div className="p-8 text-center space-y-6">
-              <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 mx-auto flex items-center justify-center">
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 mx-auto flex items-center justify-center"
+              >
                 <CheckCircle2 className="w-10 h-10" />
-              </div>
+              </motion.div>
 
               <div>
                 <span className="text-xs font-mono uppercase tracking-widest text-emerald-500 font-semibold">
