@@ -98,13 +98,20 @@ export default function CarHirePage() {
                   <button
                     key={cat.id}
                     onClick={() => setSelectedCategory(cat.id)}
-                    className={`px-4 py-2 rounded-xl text-xs font-medium tracking-wide whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                    className={`relative px-4 py-2 rounded-xl text-xs font-medium tracking-wide whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                       isSelected
-                        ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 shadow-sm"
+                        ? "text-white dark:text-neutral-950 font-semibold"
                         : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5"
                     }`}
                   >
-                    {cat.label}
+                    {isSelected && (
+                      <motion.span
+                        layoutId="hireCategoryActivePill"
+                        transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                        className="absolute inset-0 rounded-xl bg-neutral-950 dark:bg-white shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{cat.label}</span>
                   </button>
                 );
               })}
