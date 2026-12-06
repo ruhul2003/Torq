@@ -19,9 +19,9 @@ export default function PreorderModal({ isOpen, initialModel, onClose }) {
   const [orderCode, setOrderCode] = useState("");
 
   useEffect(() => {
-    if (initialModel) {
-      setSelectedModel(initialModel);
-    }
+    if (!initialModel) return;
+    const raf = requestAnimationFrame(() => setSelectedModel(initialModel));
+    return () => cancelAnimationFrame(raf);
   }, [initialModel, isOpen]);
 
   const activeVehicleData = INVENTORY.find((c) => c.id === selectedModel) || INVENTORY[0];
@@ -255,10 +255,20 @@ export default function PreorderModal({ isOpen, initialModel, onClose }) {
               </form>
             </div>
           ) : (
-            <div className="text-center py-6">
-              <div className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-3">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ type: "spring", stiffness: 320, damping: 24 }}
+              className="text-center py-6"
+            >
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 400, damping: 18, delay: 0.08 }}
+                className="w-12 h-12 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto mb-3"
+              >
                 <CheckCircle2 className="w-7 h-7" />
-              </div>
+              </motion.div>
               <span className="text-xs font-mono uppercase text-emerald-500 font-bold tracking-widest block mb-1">
                 ACQUISITION LOGGED
               </span>
@@ -277,11 +287,11 @@ export default function PreorderModal({ isOpen, initialModel, onClose }) {
               <button
                 type="button"
                 onClick={handleReset}
-                className="px-6 py-2 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 font-semibold text-xs uppercase tracking-wider"
+                className="px-6 py-2 rounded-full bg-neutral-900 text-white dark:bg-white dark:text-neutral-950 font-semibold text-xs uppercase tracking-wider cursor-pointer"
               >
                 Close Window
               </button>
-            </div>
+            </motion.div>
           )}
         </motion.div>
       </div>
