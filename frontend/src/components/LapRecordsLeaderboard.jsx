@@ -55,20 +55,30 @@ export default function LapRecordsLeaderboard() {
           </div>
 
           <div className="flex gap-2">
-            {TRACKS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setActiveTrack(t)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all cursor-pointer ${
-                  activeTrack.id === t.id
-                    ? "bg-amber-400 text-black shadow-md shadow-amber-400/20 font-bold"
-                    : "bg-white/5 border border-white/10 text-neutral-400 hover:text-white"
-                }`}
-              >
-                {t.name}
-              </button>
-            ))}
+            {TRACKS.map((t) => {
+              const active = activeTrack.id === t.id;
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setActiveTrack(t)}
+                  className={`relative px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+                    active
+                      ? "text-black font-bold"
+                      : "bg-white/5 border border-white/10 text-neutral-400 hover:text-white"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="lapRecordsActiveTrackPill"
+                      transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                      className="absolute inset-0 rounded-xl bg-amber-400 shadow-md shadow-amber-400/20"
+                    />
+                  )}
+                  <span className="relative z-10">{t.name}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
