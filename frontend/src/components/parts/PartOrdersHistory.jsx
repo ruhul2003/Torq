@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { getUserPartOrders, cancelPartOrder } from "@/lib/api";
 import {
   Package,
@@ -33,7 +34,15 @@ export default function PartOrdersHistory({ userEmail = "" }) {
   };
 
   useEffect(() => {
-    fetchOrders(userEmail);
+    let active = true;
+    const timer = setTimeout(async () => {
+      if (!active) return;
+      await fetchOrders(userEmail);
+    }, 0);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
   }, [userEmail]);
 
   const handleSearch = (e) => {
@@ -129,9 +138,12 @@ export default function PartOrdersHistory({ userEmail = "" }) {
         </div>
       ) : (
         <div className="space-y-4">
-          {orders.map((order) => (
-            <div
+          {orders.map((order, idx) => (
+            <motion.div
               key={order._id || order.orderNumber}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: idx * 0.05 }}
               className="p-5 sm:p-6 rounded-2xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0c0e14] shadow-sm space-y-4"
             >
               {/* Order Header */}
@@ -250,7 +262,7 @@ export default function PartOrdersHistory({ userEmail = "" }) {
                   </button>
                 )}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       )}
