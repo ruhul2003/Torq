@@ -55,9 +55,15 @@ export default function RangeWeatherSimulator() {
           <div className="p-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center gap-4">
             <div>
               <div className="text-[10px] font-mono text-cyan-300">ESTIMATED RANGE</div>
-              <div className="text-3xl font-display font-black text-cyan-400 font-mono">
+              <motion.div
+                key={estimatedRange}
+                initial={{ opacity: 0.5, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                className="text-3xl font-display font-black text-cyan-400 font-mono"
+              >
                 {estimatedRange} <span className="text-sm font-normal">MILES</span>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
