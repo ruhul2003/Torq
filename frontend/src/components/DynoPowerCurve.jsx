@@ -105,7 +105,10 @@ export default function DynoPowerCurve() {
             </div>
 
             <div className="lg:col-span-4 space-y-3">
-              <div className="p-4 rounded-2xl bg-black/40 border border-white/10">
+              <motion.div
+                whileHover={{ y: -3 }}
+                className="p-4 rounded-2xl bg-black/40 border border-white/10 hover:border-sky-500/40 transition-colors"
+              >
                 <div className="text-[10px] font-mono text-neutral-400 uppercase flex items-center gap-1.5">
                   <Zap className="w-3.5 h-3.5 text-sky-400" />
                   <span>PEAK HORSEPOWER</span>
@@ -113,8 +116,11 @@ export default function DynoPowerCurve() {
                 <div className="text-3xl font-display font-black text-white mt-1 font-mono">
                   {selected.peakHp}
                 </div>
-              </div>
-              <div className="p-4 rounded-2xl bg-black/40 border border-white/10">
+              </motion.div>
+              <motion.div
+                whileHover={{ y: -3 }}
+                className="p-4 rounded-2xl bg-black/40 border border-white/10 hover:border-amber-500/40 transition-colors"
+              >
                 <div className="text-[10px] font-mono text-neutral-400 uppercase flex items-center gap-1.5">
                   <Flame className="w-3.5 h-3.5 text-amber-400" />
                   <span>INSTANT PEAK TORQUE</span>
@@ -122,7 +128,7 @@ export default function DynoPowerCurve() {
                 <div className="text-3xl font-display font-black text-sky-400 mt-1 font-mono">
                   {selected.peakTorque}
                 </div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </div>
