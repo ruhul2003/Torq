@@ -65,7 +65,10 @@ export default function ChargingNetworkSection() {
           transition={{ duration: 0.35 }}
           className="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 sm:p-8 rounded-3xl bg-neutral-900/60 border border-white/10 backdrop-blur-xl"
         >
-          <div className="p-5 rounded-2xl bg-black/40 border border-white/10">
+          <motion.div
+            whileHover={{ y: -4 }}
+            className="p-5 rounded-2xl bg-black/40 border border-white/10 hover:border-emerald-500/40 transition-colors"
+          >
             <div className="text-[10px] font-mono text-neutral-400 uppercase">ACTIVE STATIONS</div>
             <div className="text-4xl font-display font-black text-emerald-400 mt-1 font-mono">
               <AnimatedCounter value={selectedHub.stations} suffix="+" />
@@ -74,9 +77,12 @@ export default function ChargingNetworkSection() {
               <MapPin className="w-3.5 h-3.5 text-emerald-400" />
               <span>{selectedHub.lounge}</span>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="p-5 rounded-2xl bg-black/40 border border-white/10">
+          <motion.div
+            whileHover={{ y: -4 }}
+            className="p-5 rounded-2xl bg-black/40 border border-white/10 hover:border-sky-500/40 transition-colors"
+          >
             <div className="text-[10px] font-mono text-neutral-400 uppercase">PEAK DELIVERY</div>
             <div className="text-4xl font-display font-black text-white mt-1 font-mono">
               {selectedHub.peakKw}
@@ -85,9 +91,12 @@ export default function ChargingNetworkSection() {
               <BatteryCharging className="w-3.5 h-3.5 text-sky-400" />
               <span>Cryogenic CCS &amp; NACS Ports</span>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="p-5 rounded-2xl bg-black/40 border border-white/10">
+          <motion.div
+            whileHover={{ y: -4 }}
+            className="p-5 rounded-2xl bg-black/40 border border-white/10 hover:border-sky-500/40 transition-colors"
+          >
             <div className="text-[10px] font-mono text-neutral-400 uppercase">NETWORK STATUS</div>
             <div className="text-2xl font-display font-bold text-sky-400 mt-2 font-mono">
               {selectedHub.status}
@@ -96,7 +105,7 @@ export default function ChargingNetworkSection() {
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               <span>Biometric Concierge Access</span>
             </div>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
