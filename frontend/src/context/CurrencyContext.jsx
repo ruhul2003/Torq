@@ -22,14 +22,17 @@ export function CurrencyProvider({ children }) {
   const [currency, setCurrencyState] = useState(CURRENCIES.USD);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("torq_currency");
-      if (saved && CURRENCIES[saved]) {
-        setCurrencyState(CURRENCIES[saved]);
+    const raf = requestAnimationFrame(() => {
+      try {
+        const saved = localStorage.getItem("torq_currency");
+        if (saved && CURRENCIES[saved]) {
+          setCurrencyState(CURRENCIES[saved]);
+        }
+      } catch {
+        // LocalStorage unavailable
       }
-    } catch {
-      // LocalStorage unavailable
-    }
+    });
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   const setCurrency = (curr) => {
