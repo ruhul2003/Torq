@@ -61,29 +61,38 @@ export default function BatteryThermalMonitor() {
           transition={{ duration: 0.3 }}
           className="grid grid-cols-1 md:grid-cols-3 gap-4 p-6 sm:p-8 rounded-3xl bg-black/50 border border-white/10"
         >
-          <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+          <motion.div
+            whileHover={{ y: -3 }}
+            className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-cyan-500/40 transition-colors"
+          >
             <div className="text-[10px] font-mono text-neutral-400 flex items-center gap-1.5">
               <Thermometer className="w-3.5 h-3.5 text-cyan-400" />
               <span>CELL PACK TEMP</span>
             </div>
             <div className={`text-3xl font-mono font-black mt-2 ${mode.tone}`}>{mode.cellTemp}</div>
-          </div>
+          </motion.div>
 
-          <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+          <motion.div
+            whileHover={{ y: -3 }}
+            className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-amber-500/40 transition-colors"
+          >
             <div className="text-[10px] font-mono text-neutral-400 flex items-center gap-1.5">
               <Flame className="w-3.5 h-3.5 text-amber-400" />
               <span>DIELECTRIC PUMP FLOW</span>
             </div>
             <div className="text-3xl font-mono font-black text-white mt-2">{mode.flowRate}</div>
-          </div>
+          </motion.div>
 
-          <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+          <motion.div
+            whileHover={{ y: -3 }}
+            className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-emerald-500/40 transition-colors"
+          >
             <div className="text-[10px] font-mono text-neutral-400 flex items-center gap-1.5">
               <BatteryCharging className="w-3.5 h-3.5 text-emerald-400" />
               <span>OUTPUT ENVELOPE</span>
             </div>
             <div className="text-2xl font-mono font-bold text-white mt-2">{mode.powerLimit}</div>
-          </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>
