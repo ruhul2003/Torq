@@ -55,6 +55,16 @@ import AudioExhaustToggle from "@/components/AudioExhaustToggle";
 import AeroDownforceMeter from "@/components/AeroDownforceMeter";
 import BespokeStitchPreview from "@/components/BespokeStitchPreview";
 import TrackTelemetryStrip from "@/components/TrackTelemetryStrip";
+import AccelerationCurveChart from "@/components/AccelerationCurveChart";
+import CockpitDisplayModes from "@/components/CockpitDisplayModes";
+import AtelierCraftStats from "@/components/AtelierCraftStats";
+import EscrowProtectionBanner from "@/components/EscrowProtectionBanner";
+import TireCompoundSelector from "@/components/TireCompoundSelector";
+import AmbientLightingPreview from "@/components/AmbientLightingPreview";
+import PrivateJetTransferCard from "@/components/PrivateJetTransferCard";
+import HeritageBadgeRibbon from "@/components/HeritageBadgeRibbon";
+import KeyFobCustomizer from "@/components/KeyFobCustomizer";
+import DriverTelemetrySummary from "@/components/DriverTelemetrySummary";
 
 export default function HomePage() {
   const [isReserveModalOpen, setIsReserveModalOpen] = useState(false);
@@ -88,6 +98,9 @@ export default function HomePage() {
 
       {/* Client Guarantees & White-Glove Logistics Strip */}
       <TelemetryStrip />
+
+      {/* Certified Heritage Badge Ribbon */}
+      <HeritageBadgeRibbon />
 
       {/* Continuous Luxury Partner Marquee */}
       <LuxuryMarquee />
@@ -179,6 +192,31 @@ export default function HomePage() {
         <SteeringTelemetryWidget />
       </SectionReveal>
 
+      {/* Instantaneous Sprint Acceleration Curve */}
+      <SectionReveal>
+        <AccelerationCurveChart />
+      </SectionReveal>
+
+      {/* OLED Digital Driver Display Modes */}
+      <SectionReveal>
+        <CockpitDisplayModes />
+      </SectionReveal>
+
+      {/* 64-Color Cabin Ambient Lighting Mood */}
+      <SectionReveal>
+        <AmbientLightingPreview />
+      </SectionReveal>
+
+      {/* Bespoke Forged Carbon Key Fob */}
+      <SectionReveal>
+        <KeyFobCustomizer />
+      </SectionReveal>
+
+      {/* Track Tire Compound Grip Calibration */}
+      <SectionReveal>
+        <TireCompoundSelector />
+      </SectionReveal>
+
       {/* Live Chassis Telemetry Diagnostics */}
       <TelemetryDiagnostics />
 
@@ -202,8 +240,16 @@ export default function HomePage() {
       {/* Circuit Telemetry Strip */}
       <TrackTelemetryStrip />
 
+      {/* Transponder Sector Splits Summary */}
+      <SectionReveal>
+        <DriverTelemetrySummary />
+      </SectionReveal>
+
       {/* Q1 Allocation Countdown Banner */}
       <DeliveryCountdownBanner />
+
+      {/* Atelier Craftsmanship Metrics */}
+      <AtelierCraftStats />
 
       {/* Engineering Lineage Timeline */}
       <SectionReveal>
@@ -225,6 +271,12 @@ export default function HomePage() {
       <SectionReveal>
         <WarrantyCoverageMatrix />
       </SectionReveal>
+
+      {/* Swiss Tier-1 Escrow Protection Banner */}
+      <EscrowProtectionBanner />
+
+      {/* FBO Private Aviation Tarmac Handover */}
+      <PrivateJetTransferCard />
 
       {/* Luxury Purchase Experience */}
       <LuxuryServices />
