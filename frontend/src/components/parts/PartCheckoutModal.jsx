@@ -137,6 +137,7 @@ export default function PartCheckoutModal({ isOpen, onClose, onOrderComplete }) 
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            transition={{ type: "spring", stiffness: 320, damping: 26 }}
             className="relative w-full max-w-3xl rounded-3xl border border-neutral-200 dark:border-white/10 bg-white dark:bg-[#0c0e14] shadow-2xl p-6 sm:p-8 overflow-hidden"
           >
             {/* Header */}
