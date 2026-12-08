@@ -104,14 +104,16 @@ export default function SavedGarageDrawer() {
                           <ArrowUpRight className="w-3 h-3" />
                         </Link>
                       </div>
-                      <button
+                      <motion.button
                         type="button"
+                        whileHover={{ scale: 1.12 }}
+                        whileTap={{ scale: 0.9 }}
                         onClick={() => removeSavedVehicle(car.id)}
                         className="p-2 rounded-lg text-neutral-400 hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer"
                         aria-label={`Remove ${car.name}`}
                       >
                         <Trash2 className="w-4 h-4" />
-                      </button>
+                      </motion.button>
                     </motion.div>
                   ))}
                 </AnimatePresence>
