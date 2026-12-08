@@ -104,9 +104,11 @@ export default function CommandPaletteModal() {
               {filtered.map((cmd) => {
                 const Icon = cmd.icon;
                 return (
-                  <button
+                  <motion.button
                     key={cmd.path}
                     type="button"
+                    whileHover={{ x: 4 }}
+                    whileTap={{ scale: 0.99 }}
                     onClick={() => navigate(cmd.path)}
                     className="w-full px-3.5 py-3 rounded-xl hover:bg-white/10 flex items-center justify-between text-left transition-colors cursor-pointer group"
                   >
@@ -122,7 +124,7 @@ export default function CommandPaletteModal() {
                       </span>
                       <ArrowRight className="w-3.5 h-3.5 text-neutral-500 group-hover:text-sky-400 group-hover:translate-x-0.5 transition-all" />
                     </div>
-                  </button>
+                  </motion.button>
                 );
               })}
 
