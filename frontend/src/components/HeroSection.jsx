@@ -394,7 +394,7 @@ export default function HeroSection({ onOpenReserve }) {
               <div className="flex items-center gap-2 sm:gap-2.5">
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.05 }}
+                  whileHover={{ scale: 1.06, boxShadow: "0 0 28px rgba(255,255,255,0.35)" }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 400, damping: 25 }}
                   onClick={() => onOpenReserve?.(activeCar)}
