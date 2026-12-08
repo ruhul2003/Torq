@@ -154,9 +154,13 @@ export default function VehicleCompareModal({ isOpen, onClose }) {
           {/* Comparison Metrics Grid */}
           <div className="space-y-3">
             {metrics.map((m, idx) => (
-              <div
+              <motion.div
                 key={idx}
-                className="grid grid-cols-12 items-center p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-white/15 transition-colors"
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: idx * 0.04 }}
+                whileHover={{ scale: 1.01 }}
+                className="grid grid-cols-12 items-center p-3 sm:p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 transition-colors"
               >
                 {/* Val A */}
                 <div className="col-span-4 flex items-center gap-2">
@@ -184,7 +188,7 @@ export default function VehicleCompareModal({ isOpen, onClose }) {
                     {m.valB}
                   </span>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
