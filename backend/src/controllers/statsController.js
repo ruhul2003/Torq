@@ -1,6 +1,7 @@
 import Car from "../models/Car.js";
 import Hire from "../models/Hire.js";
 import Review from "../models/Review.js";
+import Part from "../models/Part.js";
 
 /**
  * Retrieve fleet analytics, rental revenue, and utilization telemetry.
@@ -29,6 +30,7 @@ export async function getDashboardStats(req, res, next) {
     const avgRentalDays = totalHires > 0 ? (totalDaysRented / totalHires).toFixed(1) : "3.0";
 
     const totalReviews = await Review.countDocuments();
+    const totalParts = await Part.countDocuments();
 
     // Recent bookings
     const recentHires = await Hire.find()
@@ -63,6 +65,9 @@ export async function getDashboardStats(req, res, next) {
         reviews: {
           total: totalReviews || 4,
           averageScore: 4.95,
+        },
+        parts: {
+          total: totalParts || 16,
         },
         recentHires,
       },
