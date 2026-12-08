@@ -105,5 +105,12 @@ router.delete("/reviews/:id", deleteReview);
  * Fleet & Rental Telemetry Analytics
  */
 router.get("/stats/dashboard", getDashboardStats);
+router.get("/telemetry/ping", (req, res) => {
+  res.status(200).json({
+    ok: true,
+    bus: "TORQ-CAN-FD",
+    timestamp: new Date().toISOString(),
+  });
+});
 
 export default router;
