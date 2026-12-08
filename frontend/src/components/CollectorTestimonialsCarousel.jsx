@@ -67,22 +67,26 @@ export default function CollectorTestimonialsCarousel() {
           </AnimatePresence>
 
           <div className="mt-8 flex items-center justify-center gap-3">
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
               onClick={prev}
               className="p-2.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 cursor-pointer"
               aria-label="Previous story"
             >
               <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}
               onClick={next}
               className="p-2.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 cursor-pointer"
               aria-label="Next story"
             >
               <ChevronRight className="w-4 h-4" />
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>
