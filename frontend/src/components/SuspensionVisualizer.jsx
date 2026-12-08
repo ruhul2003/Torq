@@ -30,18 +30,20 @@ export default function SuspensionVisualizer() {
 
           <div className="flex gap-2">
             {RIDE_HEIGHTS.map((item) => (
-              <button
+              <motion.button
                 key={item.id}
                 type="button"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
                 onClick={() => setActive(item)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider cursor-pointer transition-all ${
+                className={`px-4 py-2 rounded-xl text-xs font-semibold uppercase tracking-wider cursor-pointer transition-colors ${
                   active.id === item.id
                     ? "bg-white text-black shadow-lg"
                     : "bg-white/5 border border-white/10 text-neutral-400 hover:text-white"
                 }`}
               >
                 {item.name}
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>
