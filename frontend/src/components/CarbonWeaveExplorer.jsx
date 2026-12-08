@@ -60,7 +60,7 @@ export default function CarbonWeaveExplorer() {
                   onClick={() => setSelected(w)}
                   className={`w-full p-4 rounded-2xl border text-left flex items-center justify-between cursor-pointer transition-colors ${
                     active
-                      ? "bg-white/10 border-sky-400/70"
+                      ? "bg-white/10 border-sky-400/70 ring-1 ring-sky-400/40"
                       : "bg-white/[0.02] border-white/10 hover:border-white/20"
                   }`}
                 >
