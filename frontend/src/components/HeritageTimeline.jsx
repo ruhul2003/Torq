@@ -61,7 +61,7 @@ export default function HeritageTimeline() {
                 className="relative p-6 rounded-2xl bg-black/50 border border-white/10 hover:border-sky-500/40 transition-colors"
               >
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-2xl font-display font-black text-sky-400 font-mono">
+                  <span className="text-2xl font-display font-black text-sky-400 font-mono px-2.5 py-0.5 rounded-lg bg-sky-500/10 border border-sky-500/20">
                     {item.year}
                   </span>
                   <div className="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
