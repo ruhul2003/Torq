@@ -55,10 +55,12 @@ export default function PrivateTrackClubModal({ isOpen, onClose }) {
                 {EVENTS.map((e) => {
                   const isSelected = selectedEvent.id === e.id;
                   return (
-                    <div
+                    <motion.div
                       key={e.id}
+                      whileHover={{ y: -2, scale: 1.01 }}
+                      whileTap={{ scale: 0.99 }}
                       onClick={() => setSelectedEvent(e)}
-                      className={`p-3.5 rounded-2xl border flex items-center justify-between cursor-pointer transition-all ${
+                      className={`p-3.5 rounded-2xl border flex items-center justify-between cursor-pointer transition-colors ${
                         isSelected
                           ? "bg-white/10 border-purple-500/60 ring-1 ring-purple-500/50"
                           : "bg-white/[0.02] border-white/10 hover:border-white/20"
@@ -81,7 +83,7 @@ export default function PrivateTrackClubModal({ isOpen, onClose }) {
                       <span className="text-[11px] font-mono text-amber-400 bg-amber-400/10 px-2 py-1 rounded-lg">
                         {e.spots} passes left
                       </span>
-                    </div>
+                    </motion.div>
                   );
                 })}
               </div>
