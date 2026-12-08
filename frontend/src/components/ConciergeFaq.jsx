@@ -46,7 +46,9 @@ export default function ConciergeFaq() {
             return (
               <div
                 key={idx}
-                className="rounded-2xl border border-white/10 bg-neutral-900/60 overflow-hidden"
+                className={`rounded-2xl border transition-colors bg-neutral-900/60 overflow-hidden ${
+                  isOpen ? "border-sky-500/40" : "border-white/10 hover:border-white/25"
+                }`}
               >
                 <button
                   type="button"
