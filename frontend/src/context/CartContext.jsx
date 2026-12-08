@@ -12,20 +12,23 @@ export function CartProvider({ children }) {
 
   // Load cart from LocalStorage upon mount
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem("torq_parts_cart");
-      if (stored) {
-        setItems(JSON.parse(stored));
+    const raf = requestAnimationFrame(() => {
+      try {
+        const stored = localStorage.getItem("torq_parts_cart");
+        if (stored) {
+          setItems(JSON.parse(stored));
+        }
+        const storedVehicle = localStorage.getItem("torq_vehicle_fitment");
+        if (storedVehicle) {
+          setSelectedVehicleFitment(storedVehicle);
+        }
+      } catch (e) {
+        console.warn("Cart hydration failed:", e);
+      } finally {
+        setIsHydrated(true);
       }
-      const storedVehicle = localStorage.getItem("torq_vehicle_fitment");
-      if (storedVehicle) {
-        setSelectedVehicleFitment(storedVehicle);
-      }
-    } catch (e) {
-      console.warn("Cart hydration failed:", e);
-    } finally {
-      setIsHydrated(true);
-    }
+    });
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   // Sync cart to LocalStorage
