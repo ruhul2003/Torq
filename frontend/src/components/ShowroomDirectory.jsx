@@ -95,7 +95,7 @@ export default function ShowroomDirectory() {
               key={salon.city}
               variants={CARD_SCALE_VARIANTS}
               whileHover={{ y: -6, transition: { duration: 0.25 } }}
-              className="p-6 rounded-2xl bg-neutral-900/60 border border-white/10 hover:border-sky-500/40 transition-colors flex flex-col justify-between group"
+              className="p-6 rounded-2xl bg-neutral-900/60 border border-white/10 hover:border-sky-500/50 hover:ring-1 hover:ring-sky-500/30 transition-all flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
