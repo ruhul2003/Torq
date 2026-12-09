@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
 
@@ -15,13 +16,18 @@ const PARTNERS = [
 ];
 
 export default function LuxuryMarquee() {
+  const [paused, setPaused] = useState(false);
   const items = [...PARTNERS, ...PARTNERS];
 
   return (
-    <div className="w-full py-4 border-y border-neutral-200/70 dark:border-white/10 bg-neutral-100/70 dark:bg-[#07090d] overflow-hidden select-none">
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="w-full py-4 border-y border-neutral-200/70 dark:border-white/10 bg-neutral-100/70 dark:bg-[#07090d] overflow-hidden select-none"
+    >
       <motion.div
         className="flex items-center gap-10 whitespace-nowrap"
-        animate={{ x: ["0%", "-50%"] }}
+        animate={paused ? undefined : { x: ["0%", "-50%"] }}
         transition={{ repeat: Infinity, duration: 28, ease: "linear" }}
       >
         {items.map((partner, idx) => (
