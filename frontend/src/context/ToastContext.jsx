@@ -34,10 +34,11 @@ export function ToastProvider({ children }) {
               key={t.id}
               initial={{ opacity: 0, y: 20, scale: 0.9 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, x: 20, scale: 0.9 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, x: 24, scale: 0.9 }}
+              transition={{ type: "spring", stiffness: 360, damping: 24 }}
               className="pointer-events-auto p-4 rounded-2xl bg-neutral-900/95 border border-white/15 text-white shadow-2xl backdrop-blur-xl flex items-start gap-3 relative overflow-hidden"
             >
+              <span className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-sky-400 via-cyan-400 to-emerald-400" />
               <div className="mt-0.5 text-sky-400">
                 {t.type === "success" ? (
                   <CheckCircle2 className="w-5 h-5 text-emerald-400" />
