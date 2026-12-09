@@ -136,8 +136,10 @@ export default function Navbar({ onOpenReserve }) {
               </motion.button>
 
               {/* Shopping Cart Drawer Trigger */}
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
                 onClick={() => setIsCartOpen(true)}
                 className="relative p-2 rounded-full border border-neutral-200/80 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/10 text-neutral-800 dark:text-neutral-200 transition-colors cursor-pointer"
                 title="View Parts Cart"
@@ -148,7 +150,7 @@ export default function Navbar({ onOpenReserve }) {
                     {cartCount}
                   </span>
                 )}
-              </button>
+              </motion.button>
 
               {/* Better Auth / VIP Badge */}
               <div className="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full border border-neutral-200/60 dark:border-white/10 bg-black/5 dark:bg-white/5 text-[11px] font-mono text-neutral-600 dark:text-neutral-300">
