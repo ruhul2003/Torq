@@ -65,6 +65,16 @@ import PrivateJetTransferCard from "@/components/PrivateJetTransferCard";
 import HeritageBadgeRibbon from "@/components/HeritageBadgeRibbon";
 import KeyFobCustomizer from "@/components/KeyFobCustomizer";
 import DriverTelemetrySummary from "@/components/DriverTelemetrySummary";
+import DriveModeComparisonTable from "@/components/DriveModeComparisonTable";
+import RegenerativeBrakingGauge from "@/components/RegenerativeBrakingGauge";
+import ActiveSpoilerAngles from "@/components/ActiveSpoilerAngles";
+import TelemetryAlertToastDemo from "@/components/TelemetryAlertToastDemo";
+import CeramicPaintProtection from "@/components/CeramicPaintProtection";
+import TrackLapSectorBar from "@/components/TrackLapSectorBar";
+import ShowroomConciergeHours from "@/components/ShowroomConciergeHours";
+import OemWarrantySeal from "@/components/OemWarrantySeal";
+import LuxuryNewsletterBanner from "@/components/LuxuryNewsletterBanner";
+import PowerDistributionRing from "@/components/PowerDistributionRing";
 
 export default function HomePage() {
   const [isReserveModalOpen, setIsReserveModalOpen] = useState(false);
@@ -217,6 +227,31 @@ export default function HomePage() {
         <TireCompoundSelector />
       </SectionReveal>
 
+      {/* Drive Mode Performance Matrix */}
+      <SectionReveal>
+        <DriveModeComparisonTable />
+      </SectionReveal>
+
+      {/* Quad-Motor Power Distribution Ring */}
+      <SectionReveal>
+        <PowerDistributionRing />
+      </SectionReveal>
+
+      {/* Kinetic Energy Regenerative Braking */}
+      <SectionReveal>
+        <RegenerativeBrakingGauge />
+      </SectionReveal>
+
+      {/* Active Rear Wing Attack Angles */}
+      <SectionReveal>
+        <ActiveSpoilerAngles />
+      </SectionReveal>
+
+      {/* Nano-Ceramic Paint Armor */}
+      <SectionReveal>
+        <CeramicPaintProtection />
+      </SectionReveal>
+
       {/* Live Chassis Telemetry Diagnostics */}
       <TelemetryDiagnostics />
 
@@ -244,6 +279,9 @@ export default function HomePage() {
       <SectionReveal>
         <DriverTelemetrySummary />
       </SectionReveal>
+
+      {/* Nordschleife Sector Distribution */}
+      <TrackLapSectorBar />
 
       {/* Q1 Allocation Countdown Banner */}
       <DeliveryCountdownBanner />
@@ -275,6 +313,12 @@ export default function HomePage() {
       {/* Swiss Tier-1 Escrow Protection Banner */}
       <EscrowProtectionBanner />
 
+      {/* Factory 3-Year OEM Warranty Seal */}
+      <OemWarrantySeal />
+
+      {/* Live Concierge Alert Preview */}
+      <TelemetryAlertToastDemo />
+
       {/* FBO Private Aviation Tarmac Handover */}
       <PrivateJetTransferCard />
 
@@ -283,6 +327,9 @@ export default function HomePage() {
 
       {/* Quick Concierge Speed Dial */}
       <ConciergeSpeedDial />
+
+      {/* Global Concierge Desk Hours */}
+      <ShowroomConciergeHours />
 
       {/* Press & Collector Appraisals */}
       <ReviewsSection />
@@ -295,6 +342,11 @@ export default function HomePage() {
       {/* Client Concierge FAQ */}
       <SectionReveal>
         <ConciergeFaq />
+      </SectionReveal>
+
+      {/* Syndicate Dispatch Newsletter */}
+      <SectionReveal>
+        <LuxuryNewsletterBanner />
       </SectionReveal>
 
       {/* Footer */}
