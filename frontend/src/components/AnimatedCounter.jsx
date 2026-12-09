@@ -35,7 +35,7 @@ export default function AnimatedCounter({
       : Math.round(displayValue).toLocaleString();
 
   return (
-    <span ref={ref} className={className}>
+    <span ref={ref} className={`tabular-nums ${className}`}>
       {prefix}
       {formatted}
       {suffix}
