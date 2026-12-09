@@ -36,7 +36,7 @@ export default function TiltCard({
         onMouseLeave={handleMouseLeave}
         animate={{ rotateX: tilt.rotateX, rotateY: tilt.rotateY }}
         transition={{ type: "spring", stiffness: 260, damping: 22 }}
-        className={`relative overflow-hidden ${className}`}
+        className={`relative overflow-hidden transition-colors border border-transparent hover:border-sky-500/30 ${className}`}
       >
         <div
           className="pointer-events-none absolute inset-0 opacity-0 hover:opacity-100 transition-opacity duration-300"
