@@ -70,14 +70,20 @@ export default function BrakeThermalGauge() {
           </div>
 
           <div className="md:col-span-7 grid grid-cols-2 gap-4">
-            <div className="p-5 rounded-2xl bg-black/40 border border-white/10">
+            <motion.div
+              whileHover={{ y: -3 }}
+              className="p-5 rounded-2xl bg-black/40 border border-white/10 hover:border-amber-500/40 transition-colors"
+            >
               <div className="text-[10px] font-mono text-neutral-400">FRICTION COEFFICIENT</div>
               <div className="text-3xl font-mono font-bold text-amber-400 mt-1">μ {band.mu}</div>
-            </div>
-            <div className="p-5 rounded-2xl bg-black/40 border border-white/10">
+            </motion.div>
+            <motion.div
+              whileHover={{ y: -3 }}
+              className="p-5 rounded-2xl bg-black/40 border border-white/10 hover:border-emerald-500/40 transition-colors"
+            >
               <div className="text-[10px] font-mono text-neutral-400">FADE RESISTANCE</div>
               <div className="text-2xl font-mono font-bold text-emerald-400 mt-1">Zero Fade</div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>
