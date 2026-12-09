@@ -4,6 +4,7 @@ export function requestLogger(req, res, next) {
 
   res.on("finish", () => {
     const duration = Date.now() - start;
+    const contentLength = res.getHeader("content-length") || "-";
     const statusColor =
       res.statusCode >= 500
         ? "\x1b[31m" // red
@@ -15,7 +16,7 @@ export function requestLogger(req, res, next) {
     const resetColor = "\x1b[0m";
 
     console.log(
-      `[${timestamp}] ${req.method} ${req.originalUrl || req.url} ${statusColor}${res.statusCode}${resetColor} - ${duration}ms`
+      `[${timestamp}] ${req.method} ${req.originalUrl || req.url} ${statusColor}${res.statusCode}${resetColor} ${contentLength}b - ${duration}ms`
     );
   });
 
