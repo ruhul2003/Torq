@@ -45,6 +45,15 @@ export default function SteeringTelemetryWidget() {
               onChange={(e) => setAngle(Number(e.target.value))}
               className="w-full max-w-xs mt-6 accent-sky-400 cursor-pointer h-2 bg-white/10 rounded-lg appearance-none"
             />
+            {angle !== 0 && (
+              <button
+                type="button"
+                onClick={() => setAngle(0)}
+                className="mt-3 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[10px] font-mono uppercase tracking-wider text-neutral-300 cursor-pointer"
+              >
+                Center Wheel (0°)
+              </button>
+            )}
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-2 gap-4">
