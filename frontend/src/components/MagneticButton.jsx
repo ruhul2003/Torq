@@ -9,6 +9,7 @@ export default function MagneticButton({
   onClick,
   type = "button",
   strength = 0.28,
+  disabled = false,
   title,
 }) {
   const ref = useRef(null);
@@ -34,11 +35,12 @@ export default function MagneticButton({
       ref={ref}
       type={type}
       title={title}
+      disabled={disabled}
       onClick={onClick}
-      onMouseMove={handleMouseMove}
+      onMouseMove={disabled ? undefined : handleMouseMove}
       onMouseLeave={handleMouseLeave}
       animate={{ x: offset.x, y: offset.y }}
-      whileTap={{ scale: 0.96 }}
+      whileTap={disabled ? undefined : { scale: 0.96 }}
       transition={{ type: "spring", stiffness: 320, damping: 20, mass: 0.4 }}
       className={className}
     >
