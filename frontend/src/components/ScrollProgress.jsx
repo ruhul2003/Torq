@@ -25,7 +25,7 @@ export default function ScrollProgress() {
       {/* Progress Track */}
       <div className="h-[3px] w-full bg-black/5 dark:bg-white/5">
         <motion.div
-          className="h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 origin-left shadow-[0_0_16px_rgba(56,189,248,0.75)]"
+          className="h-full bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 origin-left shadow-[0_0_20px_rgba(56,189,248,0.85)]"
           style={{ scaleX }}
         />
       </div>
