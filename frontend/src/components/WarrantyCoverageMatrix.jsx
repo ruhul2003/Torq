@@ -43,12 +43,14 @@ export default function WarrantyCoverageMatrix() {
           viewport={VIEWPORT_ONCE}
           className="grid grid-cols-1 md:grid-cols-3 gap-6"
         >
-          {PLANS.map((plan) => (
+          {PLANS.map((plan, idx) => (
             <motion.div
               key={plan.name}
               variants={CARD_SCALE_VARIANTS}
               whileHover={{ y: -5 }}
-              className="p-6 sm:p-8 rounded-3xl border border-white/10 bg-neutral-900/60 hover:border-emerald-500/40 transition-colors"
+              className={`p-6 sm:p-8 rounded-3xl border bg-neutral-900/60 hover:border-emerald-500/40 transition-colors ${
+                idx === 1 ? "border-emerald-500/40 ring-1 ring-emerald-500/20" : "border-white/10"
+              }`}
             >
               <div className="text-xs font-mono text-emerald-400 uppercase">{plan.term}</div>
               <h3 className="text-xl font-display font-bold text-white mt-1 mb-5">{plan.name}</h3>
