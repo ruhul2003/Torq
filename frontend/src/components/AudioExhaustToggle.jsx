@@ -22,7 +22,17 @@ export default function AudioExhaustToggle() {
             <Volume2 className="w-4 h-4" />
             <span>INCONEL EXHAUST VALVE CONTROL</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-display font-bold">{selected.name} — {selected.db}</h3>
+          <h3 className="text-2xl sm:text-3xl font-display font-bold flex flex-wrap items-center gap-3">
+            <span>{selected.name}</span>
+            <motion.span
+              key={selected.db}
+              initial={{ opacity: 0.4, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="px-3 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-sm font-mono text-amber-400"
+            >
+              {selected.db}
+            </motion.span>
+          </h3>
           <p className="text-xs sm:text-sm text-neutral-400 mt-1">{selected.desc}</p>
         </div>
 
