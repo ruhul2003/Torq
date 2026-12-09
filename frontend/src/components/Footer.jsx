@@ -59,22 +59,22 @@ export default function Footer({ onOpenReserve }) {
             </span>
             <ul className="space-y-2 text-xs font-medium">
               <li>
-                <Link href="/hire" className="hover:text-sky-500 transition-colors">
+                <Link href="/hire" className="hover:text-sky-500 hover:translate-x-0.5 inline-block transition-all">
                   Luxury Car Hire Fleet
                 </Link>
               </li>
               <li>
-                <Link href="/hire/my-bookings" className="hover:text-sky-500 transition-colors">
+                <Link href="/hire/my-bookings" className="hover:text-sky-500 hover:translate-x-0.5 inline-block transition-all">
                   Hire Reservations
                 </Link>
               </li>
               <li>
-                <Link href="/#inventory" className="hover:text-sky-500 transition-colors">
+                <Link href="/#inventory" className="hover:text-sky-500 hover:translate-x-0.5 inline-block transition-all">
                   Showroom Inventory
                 </Link>
               </li>
               <li>
-                <Link href="/configurator" className="hover:text-sky-500 transition-colors">
+                <Link href="/configurator" className="hover:text-sky-500 hover:translate-x-0.5 inline-block transition-all">
                   Bespoke Studio
                 </Link>
               </li>
